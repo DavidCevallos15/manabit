@@ -2,7 +2,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { ManabitLogo } from "@/components/brand/ManabitLogo";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { CLASSES_PATH, CTA_WHATSAPP, SERVICES_PATH, site } from "@/lib/site";
+import { CLASSES_PATH, CTA_WHATSAPP, GALLERY_PATH, SERVICES_PATH, site } from "@/lib/site";
 import { dur, ease } from "@/lib/motion";
 import { ThemeToggle } from "./ThemeToggle";
 import { usePageReady } from "@/components/brand/PageBoot";
@@ -14,6 +14,7 @@ const NAV = [
   { href: SERVICES_PATH, label: "Precios", page: true },
   { href: CLASSES_PATH, label: "Clases", page: true },
   { href: "#trabajos", label: "Trabajos", page: false },
+  { href: GALLERY_PATH, label: "Galería", page: true },
   { href: "#proceso", label: "Proceso", page: false },
   { href: "#preguntas", label: "Preguntas", page: false },
 ] as const;
@@ -41,7 +42,7 @@ export function SiteHeader() {
         aria-label="Principal"
         className="cut-sm flex w-full max-w-5xl items-center gap-2 border border-line bg-surface/85 py-1.5 pl-4 pr-1.5 backdrop-blur-md [--manabit-bit:var(--card-accent)]"
       >
-        <div className="mr-auto flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-3 md:mr-6">
+        <div className="mr-auto flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-3">
           <a href={onHome ? "#inicio" : "/"} aria-label={`${site.name}, inicio`} className="shrink-0 text-fg">
             <ManabitLogo variant="horizontal" className="h-6 w-auto sm:h-7" />
           </a>
@@ -53,7 +54,7 @@ export function SiteHeader() {
             </a>
           </p>
         </div>
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
             <li key={n.href}>
               <a href={resolve(n)} aria-current={current(n)} className="eyebrow px-3 py-2 text-muted motion-micro transition-colors hover:text-fg aria-[current=page]:text-fg">
@@ -62,7 +63,7 @@ export function SiteHeader() {
             </li>
           ))}
         </ul>
-        <button type="button" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} className="grid size-10 shrink-0 place-items-center md:hidden">
+        <button type="button" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} className="grid size-10 shrink-0 place-items-center lg:hidden">
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d={menuOpen ? "M6 6l12 12M6 18L18 6" : "M4 8h16M4 16h16"} /></svg>
         </button>
         <ThemeToggle />
@@ -78,7 +79,7 @@ export function SiteHeader() {
           </a>
         </Magnetic>
       </nav>
-      {menuOpen && <nav id="mobile-menu" aria-label="Navegación móvil" className="absolute inset-x-3 top-full mt-2 bg-surface p-5 md:hidden">
+      {menuOpen && <nav id="mobile-menu" aria-label="Navegación móvil" className="absolute inset-x-3 top-full mt-2 bg-surface p-5 lg:hidden">
         <ul className="grid gap-1">{[...NAV, ...MOBILE_EXTRA].map((n) => <li key={n.href}><a href={resolve(n)} aria-current={current(n)} className="block px-3 py-3 font-semibold hover:bg-bg" onClick={() => setMenuOpen(false)}>{n.label}</a></li>)}</ul>
       </nav>}
     </motion.header>

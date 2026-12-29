@@ -35,6 +35,7 @@ export const CTA_WHATSAPP = waLink("Hola, vi la web de Manabit Sistemas y quiero
 
 /** Ruta de la lista de precios. */
 export const SERVICES_PATH = "/servicios";
+export const GALLERY_PATH = "/galeria";
 
 /** Página de las clases de IA. Su ancla de reseñas es el link que se comparte al terminar cada clase. */
 export const CLASSES_PATH = "/clases";

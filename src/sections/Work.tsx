@@ -4,9 +4,10 @@ import dynamic from "next/dynamic";
 import { useCallback, useMemo, useRef, useState } from "react";
 import type { CircularCarouselItem } from "@/components/reactbits/CircularCarousel";
 import { Reveal } from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/Button";
 import { PROJECTS, TEMPLATES, type WorkItem } from "@/content/work";
 import { useMediaQuery } from "@/lib/hooks";
-import { waLink } from "@/lib/site";
+import { GALLERY_PATH, waLink } from "@/lib/site";
 import { PALETTE, useTheme } from "@/lib/theme";
 
 /** Solo cliente: sus transformaciones 3D se calculan con el tamaño real del contenedor. */
@@ -69,6 +70,7 @@ export function Work() {
         <div className="max-w-2xl">
           <h2 className="text-4xl font-extrabold leading-none tracking-[-0.035em] md:text-6xl">Del diseño a la web.</h2>
           <p className="mt-6 text-lg leading-relaxed text-muted">Proyectos de David Cevallos y demos para imaginar el siguiente paso de tu negocio.</p>
+          <Button href={GALLERY_PATH} variant="ghost" className="mt-5">Ver galería completa <span aria-hidden>→</span></Button>
         </div>
         <div className="work-filters flex flex-wrap gap-2" aria-label="Filtrar trabajos">
           <button type="button" aria-pressed={view === "projects"} onClick={() => show("projects")}>Proyectos publicados <span>{PROJECTS.length}</span></button>

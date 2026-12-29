@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es" data-tema="manabit">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="description" content="Galería de Manabit Sistemas con todas sus webs, propuestas, menús para restaurantes y plantillas.">
+  <meta name="theme-color" content="#1c1e35">
+  <title>Manabit · Todas las webs</title>
+  <link rel="icon" href="/galeria/manabit-emblema.svg" type="image/svg+xml">
+  <link rel="preload" href="/galeria/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/galeria/galeria.css">
+  <link rel="stylesheet" href="/galeria/navidad-hero.css">
+  <script>
+    /* Decide el tema antes de pintar para no parpadear */
+    (function () {
+      var p = new URLSearchParams(location.search).get('navidad');
+      var g = null; try { g = localStorage.getItem('manabit-navidad'); } catch (e) {}
+      var d = new Date(), m = d.getMonth(), dia = d.getDate();
+      var temporada = (m === 11) || (m === 0 && dia <= 6);
+      var on = p !== null ? p !== '0' : g !== null ? g === '1' : temporada;
+      document.documentElement.dataset.tema = on ? 'navidad' : 'manabit';
+    })();
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#galeria">Ir a la galería</a>
+
+  <header class="barra" id="arriba">
+    <div class="contenedor barra-in">
+      <a class="marca" href="/" aria-label="Volver al inicio de Manabit">
+        <img src="/galeria/manabit-horizontal-negativo.svg" alt="Manabit" width="148" height="34">
+        <img class="gorro" src="/galeria/santa-hat.svg" alt="" aria-hidden="true">
+      </a>
+      <nav class="atajos" aria-label="Secciones">
+        <a href="#tipo-nuevo">Lo nuevo</a>
+        <a href="#tipo-propuesta">Propuestas</a>
+        <a href="#tipo-menu">Menús</a>
+        <a href="#tipo-plantilla">Plantillas</a>
+        <a href="#tipo-cliente">Sitios</a>
+        <a href="#tipo-temporada">Navidad</a>
+      </nav>
+      <button class="interruptor" id="modo-navidad" type="button" role="switch" aria-checked="false">
+        <span class="interruptor-riel" aria-hidden="true"><span class="interruptor-bola"></span></span>
+        <span class="interruptor-texto">Modo Navidad</span>
+      </button>
+    </div>
+    <div class="guirnalda" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="portada" aria-labelledby="titulo">
+      <div class="bits" aria-hidden="true"></div>
+      <div class="navidad-escena" aria-hidden="true">
+        <div class="navidad-halo"></div>
+        <div class="navidad-orbita navidad-orbita-1"></div><div class="navidad-orbita navidad-orbita-2"></div>
+        <div class="navidad-lateral navidad-lateral-1"></div><div class="navidad-lateral navidad-lateral-2"></div>
+        <div class="navidad-hilo"></div>
+        <div class="navidad-parallax"><div class="navidad-esfera"><span class="navidad-reflejo"></span></div></div>
+        <div class="navidad-sombra"></div>
+        <span class="navidad-estrella navidad-estrella-1">✦</span><span class="navidad-estrella navidad-estrella-2">✧</span><span class="navidad-estrella navidad-estrella-3">✦</span>
+      </div>
+      <div class="contenedor portada-in">
+        <p class="antetitulo"><span class="punto" aria-hidden="true"></span><span data-normal="Manabit Sistemas · Galería de webs" data-navidad="Manabit Sistemas · Edición Navidad">Manabit Sistemas · Galería de webs</span></p>
+        <h1 id="titulo">
+          <span class="linea">Todas las webs</span>
+          <span class="linea">de Manabit,</span>
+          <span class="linea acento" data-normal="a un clic." data-navidad="envueltas para regalo.">a un clic.</span>
+        </h1>
+        <p class="navidad-firma">By David Cevallos</p>
+        <p class="bajada">Propuestas para negocios de Manabí, menús para mesas, plantillas por rubro, sitios entregados y demos de temporada. Cada tarjeta abre la versión más reciente.</p>
+        <a class="navidad-cta" href="#galeria">Explorar la galería <span aria-hidden="true">↓</span></a>
+        <dl class="cifras" id="cifras"></dl>
+        <button class="navidad-pausa" type="button" hidden aria-pressed="false"><span aria-hidden="true" class="navidad-pausa-icono">Ⅱ</span> <span class="navidad-pausa-texto">Pausar esfera</span></button>
+      </div>
+      <div class="cinta" aria-hidden="true"><div class="cinta-pista" id="cinta"></div></div>
+    </section>
+
+    <section class="filtros" id="galeria" aria-label="Filtros de la galería">
+      <div class="contenedor">
+        <div class="pestanas" role="group" aria-label="Tipo de web" id="f-tipo"></div>
+        <div class="filtros-fila">
+          <label class="buscar">
+            <span class="sr">Buscar por nombre o rubro</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="f-texto" type="search" placeholder="Buscar negocio o rubro" autocomplete="off">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <div class="chips" role="group" aria-label="Ciudad" id="f-ciudad"></div>
+          <label class="selector">
+            <span>Estado</span>
+            <select id="f-estado"></select>
+          </label>
+        </div>
+        <div class="chips chips-rubro" role="group" aria-label="Rubro" id="f-rubro"></div>
+        <p class="resumen" id="resumen" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <div class="contenedor" id="resultados"></div>
+    <div class="contenedor vacio" id="vacio" hidden>
+      <p><strong>No hay webs con esos filtros.</strong> Prueba con otro rubro o ciudad.</p>
+      <button type="button" class="boton-secundario" id="limpiar">Quitar filtros</button>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-in">
+      <img src="/galeria/manabit-emblema.svg" alt="" width="40" height="40">
+      <p><a href="/"><strong>Volver a Manabit Sistemas</strong></a> · Portoviejo y Manta, Ecuador.<br>
+        Las propuestas son demostraciones y no son los sitios oficiales de cada negocio.</p>
+      <p class="pie-dato" id="actualizado"></p>
+    </div>
+  </footer>
+
+  <div class="sabana" id="sabana" aria-hidden="true">
+    <div class="sabana-tela"></div>
+    <svg class="sabana-luces" id="sabana-luces" preserveAspectRatio="none"></svg>
+    <div class="sabana-sello">
+      <img src="/galeria/manabit-emblema.svg" alt="" width="64" height="64">
+      <span id="sabana-texto">Modo Navidad</span>
+    </div>
+    <div class="sabana-fleco"></div>
+  </div>
+  <canvas class="nieve" id="nieve" aria-hidden="true"></canvas>
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="/galeria/catalogo.js"></script>
+  <script src="/galeria/galeria.js"></script>
+  <script src="/galeria/navidad-hero.js"></script>
+</body>
+</html>
