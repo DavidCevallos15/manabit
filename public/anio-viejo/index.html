@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazte tu año viejo gratis | Manabit Sistemas</title>
+<meta name="description" content="Elige cómo quieres tu monigote de año viejo, copia el prompt listo y créalo gratis en Gemini con tu propia foto.">
+<meta name="theme-color" content="#f6c1b4">
+<link rel="canonical" href="https://manabitsistemas.vercel.app/anio-viejo">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<meta property="og:site_name" content="Manabit Sistemas">
+<meta property="og:url" content="https://manabitsistemas.vercel.app/anio-viejo">
+<meta property="og:image" content="https://manabitsistemas.vercel.app/anio-viejo/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="¿Y si el año viejo eres tú?">
+<meta property="og:description" content="Elige tu ropa y tu cartel. Te damos el prompt listo para crearlo gratis en Gemini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lilita+One&display=swap">
+<style>
+  /* Fachada de casa costeña: pared rosada arriba, zócalo azul añil abajo. */
+  :root {
+    --pared: #f6c1b4; --anil: #1f2a63; --anil-2: #161f4c; --tinta: #1a1f3a;
+    --rojo: #bf1f2c; --rojo-2: #9a1621; --carton: #d0a26c; --blanco: #fff;
+    --rotulo: "Lilita One", "Arial Black", sans-serif;
+    --texto: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--anil); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--pared); color: var(--tinta); font: 400 1.0625rem/1.55 var(--texto); }
+  h1, h2, h3 { font-family: var(--rotulo); font-weight: 400; line-height: 1.04; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.75rem, 9vw, 5.5rem); color: var(--anil-2); }
+  h2 { font-size: clamp(2rem, 5vw, 2.75rem); }
+  h3 { font-size: 1.5rem; }
+  p { margin: 0; max-width: 62ch; }
+  a { color: inherit; text-underline-offset: 4px; }
+  .ancho { max-width: 70rem; margin: 0 auto; padding: 3rem 1.25rem; }
+  .oscuro { background: var(--anil); color: var(--blanco); }
+  :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+  .oscuro :focus-visible { outline-color: var(--blanco); }
+
+  .boton {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: .6rem 1.4rem;
+    border: 2px solid transparent; border-radius: 6px; font: 700 1.0625rem/1.2 var(--texto);
+    text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation;
+  }
+  .rojo { background: var(--rojo); color: var(--blanco); }
+  .rojo:hover { background: var(--rojo-2); }
+  .linea { background: transparent; color: inherit; border-color: currentColor; }
+  .linea:hover { background: var(--blanco); color: var(--anil-2); border-color: var(--blanco); }
+  .fila { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+
+  .portada { display: grid; gap: 2rem; }
+  .portada .txt { display: grid; gap: 1.35rem; align-content: center; justify-items: start; }
+  .portada .txt p { font-size: 1.2rem; }
+  figure { margin: 0 auto; width: 100%; max-width: 20rem; }
+  figure video { display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; object-position: 50% 60%; border: 10px solid var(--blanco); border-radius: 6px; background: var(--anil-2); }
+  figcaption { margin-top: .5rem; font-size: .95rem; }
+
+  .pasos { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 3rem; }
+  .pasos > li { display: grid; gap: 1.25rem; }
+  .pasos > li > h3::before { content: attr(data-n) ". "; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend, .etiqueta { display: block; font-weight: 700; margin-bottom: .55rem; padding: 0; }
+  .opciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .opciones label { position: relative; cursor: pointer; }
+  .opciones input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .opciones span { display: block; padding: .65rem .95rem; border: 2px solid rgb(255 255 255 / .6); border-radius: 6px; font-weight: 600; }
+  .opciones label:hover span { border-color: var(--blanco); }
+  .opciones input:checked + span { background: var(--blanco); border-color: var(--blanco); color: var(--anil-2); }
+  .opciones input:focus-visible + span { outline: 3px solid var(--blanco); outline-offset: 3px; }
+
+  .cartel-fila { display: grid; gap: 1.25rem; align-items: center; }
+  input[type=text] { width: 100%; min-height: 3rem; padding: .5rem .8rem; border: 2px solid var(--blanco); border-radius: 6px; background: var(--blanco); color: var(--tinta); font: 400 1.0625rem var(--texto); }
+  .ayuda { font-size: .95rem; margin-top: .4rem; }
+  .carton {
+    color: var(--tinta); text-align: center; padding: 1.4rem 1.5rem;
+    background: repeating-linear-gradient(90deg, rgb(120 78 34 / .1) 0 1px, transparent 1px 7px), var(--carton);
+    clip-path: polygon(.6% 2%, 22% 0, 51% 1.5%, 78% .2%, 99.4% 2.5%, 100% 48%, 99% 98%, 70% 100%, 37% 98.5%, 1% 100%, 0 52%);
+  }
+  .carton b { display: block; font: 400 2.6rem/1 var(--rotulo); overflow-wrap: anywhere; }
+  .carton small { display: block; margin-top: .5rem; font-size: 1rem; font-weight: 600; }
+
+  .boton[aria-disabled=true], .boton[aria-disabled=true]:hover { background: transparent; color: var(--blanco); border: 2px dashed rgb(255 255 255 / .7); cursor: not-allowed; }
+  .red[data-abierta] { background: var(--blanco); color: var(--anil-2); border-color: var(--blanco); }
+  .red[data-abierta]::after { content: "✓"; margin-left: .5rem; }
+  #seguir { scroll-margin-top: 1.5rem; }
+
+  .aviso { background: var(--blanco); color: var(--tinta); border-radius: 6px; padding: .9rem 1.1rem; font-weight: 600; max-width: 62ch; }
+  .aviso:empty { display: none; }
+  details { max-width: 62ch; }
+  summary { cursor: pointer; font-weight: 700; padding: .4rem 0; }
+  textarea { width: 100%; min-height: 12rem; margin-top: .5rem; padding: .8rem; border: 0; border-radius: 6px; background: var(--anil-2); color: var(--blanco); font: 400 1rem/1.5 var(--texto); resize: vertical; }
+  ul.guia { margin: 0; padding-left: 1.2rem; max-width: 62ch; }
+  ul.guia li + li { margin-top: .35rem; }
+
+  .apoyo { display: grid; gap: 1rem; justify-items: start; }
+  .apoyo .linea { color: var(--anil-2); }
+  footer .ancho { display: grid; gap: .75rem; padding-block: 2.25rem; }
+
+  @media (min-width: 52rem) {
+    .ancho { padding: 4rem 2rem; }
+    .portada { grid-template-columns: 1.25fr .75fr; gap: 3rem; }
+    .cartel-fila { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="ancho portada">
+  <div class="txt">
+    <h1>¿Y si el año viejo eres tú?</h1>
+    <p>Elige la ropa, el lugar y tu cartel. Te damos el prompt listo para que Gemini te haga de papel maché con tu propia foto.</p>
+    <a class="boton rojo" href="#hacer">Hacer mi año viejo</a>
+  </div>
+  <figure>
+    <video id="muestra" muted loop playsinline preload="metadata" aria-label="Monigote de papel maché con camisa a cuadros que se levanta de una silla plástica y baila con pirotecnia. Su cartel dice Chao 2026 y davidcevallos.me">
+      <source src="/anio-viejo/portada.mp4" type="video/mp4">
+    </video>
+    <figcaption>El mío, hecho con una foto real. Primero la imagen, después el baile.</figcaption>
+  </figure>
+</header>
+
+<main>
+  <section id="hacer" class="oscuro">
+    <form class="ancho" id="form">
+      <h2>Haz el tuyo</h2>
+      <ol class="pasos">
+        <li>
+          <h3 data-n="1">Elige cómo lo quieres</h3>
+          <fieldset><legend>¿Dónde lo sentamos?</legend><div class="opciones" id="lugares"></div></fieldset>
+          <fieldset><legend>¿Qué ropa le ponemos?</legend><div class="opciones" id="ropas"></div></fieldset>
+          <div class="cartel-fila">
+            <div>
+              <label class="etiqueta" for="cartel">¿Qué dice el cartel?</label>
+              <input type="text" id="cartel" maxlength="22" value="Chao 2026" autocomplete="off" aria-describedby="cartel-ayuda">
+              <p class="ayuda" id="cartel-ayuda">Hasta 22 caracteres. Mientras más corto, mejor sale.</p>
+            </div>
+            <div class="carton" aria-hidden="true"><b id="cartel-vista">Chao 2026</b><small>davidcevallos.me</small></div>
+          </div>
+        </li>
+
+        <li id="seguir">
+          <h3 data-n="2">Sígueme primero</h3>
+          <p>La herramienta es gratis. A cambio te pido que me sigas en estas tres redes. Ábrelas y el botón de Gemini se activa. Si ya me sigues, ábrelas igual.</p>
+          <div class="fila" id="seguir-redes"></div>
+          <p class="ayuda" id="seguir-estado" role="status"></p>
+        </li>
+
+        <li>
+          <h3 data-n="3">Crea la imagen en Gemini</h3>
+          <p>El botón copia tu prompt y abre Gemini en modo Imágenes. Necesitas una cuenta de Google y ser mayor de 18 años.</p>
+          <div class="fila">
+            <a class="boton rojo" id="abrir-gemini" href="https://gemini.google.com/image" target="_blank" rel="noopener">Copiar prompt y abrir Gemini</a>
+            <button class="boton linea" type="button" id="solo-copiar">Solo copiar</button>
+          </div>
+          <p class="aviso" id="aviso" role="status"></p>
+          <details id="ver-prompt">
+            <summary>Ver el prompt</summary>
+            <textarea id="prompt" readonly aria-label="Prompt para la imagen"></textarea>
+          </details>
+          <ul class="guia">
+            <li>Pega el prompt en el cuadro de texto. En el teléfono, mantén presionado y elige Pegar. En la computadora, usa Ctrl + V.</li>
+            <li>Toca el botón +, elige Subir archivos, pon tu foto y envía. Tarda cerca de un minuto.</li>
+            <li>Usa una foto de frente, con buena luz, donde salga una sola persona adulta. Que sea tuya o de alguien que te dio permiso.</li>
+            <li>¿Salió muy humano? Pídele: «Hazlo más muñeco, con la cabeza grande de papel maché». ¿No se parece? Pídele: «Hazlo otra vez, más parecido a la foto».</li>
+          </ul>
+        </li>
+
+        <li>
+          <h3 data-n="4">Ponlo a bailar en el mismo chat</h3>
+          <p>Cuando tengas tu imagen, copia este otro prompt y vuelve a ese mismo chat de Gemini. No hace falta subir la imagen otra vez.</p>
+          <div class="fila">
+            <button class="boton rojo" type="button" id="copiar-baile">Copiar prompt del baile</button>
+          </div>
+          <p class="aviso" id="aviso-video" role="status"></p>
+          <details id="ver-prompt-video">
+            <summary>Ver el prompt del baile</summary>
+            <textarea id="prompt-video" readonly aria-label="Prompt para el video"></textarea>
+          </details>
+          <ul class="guia">
+            <li><b>Toca la etiqueta «Imágenes» del cuadro de texto para quitarla.</b> Si la dejas, el video no sale.</li>
+            <li>Pega el prompt del baile y envía. Puede tardar unos minutos.</li>
+            <li>Google pide un plan de Google AI para crear videos en Gemini. Con una cuenta gratis te queda la imagen.</li>
+            <li>No uses el menú «Crear video»: abre un chat nuevo sin tu monigote.</li>
+          </ul>
+        </li>
+      </ol>
+    </form>
+  </section>
+
+  <section class="ancho apoyo">
+    <h2>Muéstrame el tuyo</h2>
+    <p>Súbelo a tus redes, etiquétame y coméntame qué herramienta quieres que haga después.</p>
+    <div class="fila" id="redes"></div>
+  </section>
+</main>
+
+<footer class="oscuro">
+  <div class="ancho">
+    <p>Esta página no recibe ni guarda tu foto: la subes tú directamente a Google. No está afiliada a Google. El resultado es un muñeco hecho con IA.</p>
+    <p>Hecho en Portoviejo por <a href="/"><b>Manabit Sistemas</b></a>, de <a href="https://davidcevallos.me">David Cevallos</a>.</p>
+  </div>
+</footer>
+
+<script>
+  // ---------- Lo único que tienes que editar ----------
+  // El tercer dato indica si hay que abrir esa red para activar Gemini.
+  const REDES = [
+    ['Instagram', 'https://www.instagram.com/davosaurio__/', true],
+    ['TikTok', 'https://www.tiktok.com/@userfedora123', true],
+    ['Facebook', 'https://www.facebook.com/manabitsistemas/', true],
+    ['YouTube', 'https://www.youtube.com/@DavidCevaZam', false],
+  ];
+  // ----------------------------------------------------
+
+  const LUGARES = {
+    vereda: ['Vereda del barrio', 'on the sidewalk of a quiet neighborhood street in coastal Ecuador, pastel painted house walls with iron window bars, warm string lights overhead'],
+    malecon: ['Malecón', 'on a seaside malecón in coastal Ecuador, palm trees, low white wall, the calm Pacific ocean behind'],
+    patio: ['Patio de la abuela', 'in the backyard patio of an Ecuadorian family home, potted plants, clothesline, a plastic table with a checkered tablecloth, warm string lights'],
+    sierra: ['Calle de la Sierra', 'on a cobblestone street of an Andean town in Ecuador, whitewashed colonial houses with blue balconies, mountains behind'],
+  };
+  const ROPAS = {
+    foto: ['La de mi foto', 'the same everyday clothes seen in the reference photo, fully clothed, without printed words or logos'],
+    camisa: ['Camisa a cuadros', 'an old red plaid button-up shirt, worn blue jeans and old shoes'],
+    guayabera: ['Guayabera', 'a white guayabera shirt, beige trousers and old leather shoes'],
+    oficina: ['Terno de oficina', 'a slightly oversized grey office suit, white shirt, crooked tie and old black shoes'],
+    cocina: ['Mandil de cocina', 'a plain t-shirt, a stained kitchen apron, dark trousers and old sneakers'],
+    taller: ['Overol de taller', 'a blue mechanic overall with grease stains and old work boots'],
+  };
+
+  const $ = (id) => document.getElementById(id);
+
+  function pintarOpciones(caja, nombre, opciones) {
+    Object.entries(opciones).forEach(([clave, [texto]], i) => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      const span = document.createElement('span');
+      input.type = 'radio'; input.name = nombre; input.value = clave; input.checked = i === 0;
+      span.textContent = texto;
+      label.append(input, span);
+      caja.append(label);
+    });
+  }
+  const elegido = (nombre) => document.querySelector(`input[name="${nombre}"]:checked`).value;
+  // Solo letras, números y signos simples: el cartel no puede cambiar las instrucciones del prompt.
+  const textoCartel = () => $('cartel').value.replace(/[^\p{L}\p{N} .,!¡?¿'-]/gu, '').trim() || '2026';
+
+  const VIDEO = [
+    'Create a video, vertical 9:16. Use the image of the papier-mache effigy you just made in this chat as the first frame. Single continuous unbroken shot, no cuts. The papier-mache New Year effigy comes to life.',
+    'It wiggles its shoulders in the chair, springs up onto its feet and dances a joyful clumsy tropical cumbia, stuffed cloth limbs flopping, bits of straw falling from the cuffs.',
+    'The cardboard sign hangs flat on its chest from a string and its lettering stays unchanged and readable.',
+    'In the second half it raises both arms in celebration while big colorful fireworks burst in the same night sky and golden sparks rain down far in the background.',
+    'The face stays the same rigid hand-painted mask. Static camera at eye level, slow pull back, full body always in frame.',
+    'Audio: upbeat instrumental cumbia, distant firecrackers and cheering neighbors. No speech. The effigy is never on fire. No subtitles, no added text, no logos, no other characters.',
+  ].join(' ');
+
+  function armarPrompt() {
+    return [
+      "Create an image. Turn the adult in the photo I attached into a traditional Ecuadorian 'año viejo' monigote: a life-size handmade New Year's Eve effigy, clearly a doll and not a real person.",
+      'Keep the person recognizable and flattering: same face shape, hair, skin tone, facial hair and glasses if any.',
+      'The head is oversized, about one and a half times normal size, like a carnival big-head: a hard papier-mache mask with thick glossy enamel paint, flat painted eyebrows and eyes, visible brush strokes, small cracks, newspaper edges showing at the neck, molded painted hair and a rigid friendly smile. It must never look like human skin or a person in costume.',
+      `The body is stuffed with sawdust and newspaper inside ${ROPAS[elegido('ropa')][1]}. Cloth-glove hands, a little straw poking out of the cuffs.`,
+      `The effigy sits on a white plastic chair ${LUGARES[elegido('lugar')][1]}, at night just after dark, deep navy sky, well lit by warm bulbs.`,
+      `It holds a wide cardboard sign by its side edges, fingers never covering any letter, hand-lettered with exactly this text: "${textoCartel()}" in large black brush letters, and below it in smaller letters exactly "davidcevallos.me".`,
+      'Vertical 9:16 realistic phone photo, eye level, full body in frame including both shoes, generous empty space above the head.',
+      'No other people, no other dolls, no copyrighted characters, no logos, no other text, no fire.',
+    ].join(' ');
+  }
+
+  function actualizar() {
+    const t = textoCartel();
+    $('cartel-vista').textContent = t;
+    $('cartel-vista').style.fontSize = t.length > 14 ? '1.7rem' : '';
+    $('prompt').value = armarPrompt();
+    $('aviso').textContent = '';
+  }
+
+  // Copia sin esperas, para que el navegador no bloquee la pestaña que se abre justo después.
+  function copiar(texto) {
+    const a = document.createElement('textarea');
+    a.value = texto;
+    a.readOnly = true;
+    a.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;min-height:0;height:1px';
+    document.body.append(a);
+    a.focus({ preventScroll: true });
+    a.select();
+    a.setSelectionRange(0, texto.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { /* se maneja abajo */ }
+    a.remove();
+    return ok;
+  }
+
+  function alCopiar(evento, texto, aviso, detalles, mensaje) {
+    if (copiar(texto)) { aviso.textContent = mensaje; return; }
+    // Si el navegador no deja copiar, no lo mandamos a Gemini con las manos vacías.
+    evento.preventDefault();
+    detalles.open = true;
+    aviso.textContent = 'Tu navegador no dejó copiar. Abrimos el prompt aquí abajo: selecciónalo, cópialo y pégalo en Gemini.';
+  }
+
+  pintarOpciones($('lugares'), 'lugar', LUGARES);
+  pintarOpciones($('ropas'), 'ropa', ROPAS);
+  $('prompt-video').value = VIDEO;
+  $('form').addEventListener('input', actualizar);
+  $('form').addEventListener('submit', (e) => e.preventDefault());
+  // La página no puede comprobar si alguien siguió la cuenta: solo sabe qué redes se abrieron desde aquí.
+  const CLAVE = 'redes-abiertas';
+  const requeridas = REDES.filter(([, , pedir]) => pedir).map(([nombre]) => nombre);
+  let abiertas = new Set();
+  try { abiertas = new Set(JSON.parse(localStorage.getItem(CLAVE)) || []); } catch { /* sin almacenamiento, vive en la página */ }
+  const faltan = () => requeridas.filter((n) => !abiertas.has(n));
+  const enLista = (l) => l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0];
+
+  function botonRed([nombre, url]) {
+    const a = document.createElement('a');
+    a.className = 'boton linea'; a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = nombre;
+    return a;
+  }
+
+  function pintarCandado() {
+    const f = faltan();
+    document.querySelectorAll('.red').forEach((a) => {
+      const lista = abiertas.has(a.textContent);
+      a.toggleAttribute('data-abierta', lista);
+      if (lista) a.setAttribute('aria-label', `${a.textContent}, abierta`);
+    });
+    for (const id of ['abrir-gemini', 'solo-copiar', 'copiar-baile']) {
+      if (f.length) $(id).setAttribute('aria-disabled', 'true'); else $(id).removeAttribute('aria-disabled');
+    }
+    $('ver-prompt').hidden = $('ver-prompt-video').hidden = f.length > 0;
+    $('seguir-estado').textContent = f.length ? `Te falta abrir ${enLista(f)}.` : '¡Gracias! Ya puedes crear tu monigote.';
+    if (!f.length) $('aviso').textContent = $('aviso-video').textContent = '';
+  }
+
+  for (const red of REDES.filter(([, , pedir]) => pedir)) {
+    const a = botonRed(red);
+    a.classList.add('red');
+    const abrir = () => {
+      abiertas.add(red[0]);
+      try { localStorage.setItem(CLAVE, JSON.stringify([...abiertas])); } catch { /* igual */ }
+      pintarCandado();
+    };
+    a.addEventListener('click', abrir);
+    a.addEventListener('auxclick', (e) => { if (e.button === 1) abrir(); });
+    $('seguir-redes').append(a);
+  }
+
+  function siSigue(id, aviso, accion) {
+    $(id).addEventListener('click', (e) => {
+      const f = faltan();
+      if (!f.length) return accion(e);
+      e.preventDefault();
+      $(aviso).textContent = `Primero abre ${enLista(f)} en el paso 2.`;
+      $('seguir').scrollIntoView({ block: 'start' });
+      $('seguir-redes').querySelector('.red:not([data-abierta])').focus({ preventScroll: true });
+    });
+  }
+  siSigue('abrir-gemini', 'aviso', (e) =>
+    alCopiar(e, armarPrompt(), $('aviso'), $('ver-prompt'), 'Prompt copiado. En Gemini pégalo, sube tu foto y envía.'));
+  siSigue('solo-copiar', 'aviso', (e) =>
+    alCopiar(e, armarPrompt(), $('aviso'), $('ver-prompt'), 'Prompt copiado. Ya puedes pegarlo en Gemini.'));
+  siSigue('copiar-baile', 'aviso-video', (e) =>
+    alCopiar(e, VIDEO, $('aviso-video'), $('ver-prompt-video'), 'Prompt copiado. En el chat de tu monigote, quita la etiqueta «Imágenes», pega y envía.'));
+  pintarCandado();
+  actualizar();
+
+  REDES.forEach((red) => $('redes').append(botonRed(red)));
+
+  const video = $('muestra');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) video.controls = true;
+  else video.play().catch(() => { video.controls = true; });
+</script>
+</body>
+</html>

@@ -24,6 +24,8 @@ Tres páginas:
 - `/servicios`: lista de servicios y precios con un botón de WhatsApp por servicio y el número visible. Es la página de destino para anuncios: no muestra pantalla de carga ni animación de entrada en el hero.
 - `/clases`: clases en vivo de IA para todos (temario, qué incluye y precio por persona según el tamaño del grupo) y reseñas de quienes ya la tomaron. El link para pedir reseñas al terminar una clase es `/clases#resenas`. Tampoco muestra pantalla de carga.
 
+Aparte, `/anio-viejo` es una herramienta gratuita e independiente (`public/anio-viejo/index.html`, sin React): arma el prompt para crear un monigote de año viejo en Gemini. Sus redes se editan en la constante `REDES` del mismo archivo.
+
 ## Qué incluye
 
 - **Carga inicial:** loader SVG original del kit. La M se revela y el bit coral late. Espera la carga del documento y las fuentes, con una entrada breve de 850 ms y un límite de 3 segundos. Un respaldo independiente retira la pantalla a los 4,5 segundos si falla la hidratación. Con movimiento reducido se omite la espera. Sin JavaScript no se muestra una pantalla de carga que bloquee el contenido.
