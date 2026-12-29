@@ -1,12 +1,14 @@
 /* Galería Manabit: filtros, tarjetas y modo Navidad */
 (function () {
   'use strict';
-  const C = window.MANABIT_CATALOGO;
+  let C;
+  let webs = [];
+  let nuevas = [];
+  let esNueva = new Set();
   const raiz = document.documentElement;
   raiz.classList.add('js');
   const $ = (s, el = document) => el.querySelector(s);
   const reducir = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const ORDEN_TIPOS = ['propuesta', 'menu', 'plantilla', 'cliente', 'temporada'];
 
   /* ── Iconos por rubro (trazos 24×24) ── */
   const ICONOS = {
@@ -36,24 +38,28 @@
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const sinAcentos = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const origenDemos = 'https://manabit-propuestas.pages.dev/';
-  const urlDemo = (ruta) => new URL(ruta, origenDemos).href;
+  function urlDemo(ruta) {
+    const url = new URL(ruta, origenDemos);
+    if (!['https:', 'http:'].includes(url.protocol)) throw new Error('Enlace de catálogo inválido');
+    return url.href;
+  }
   const host = (u) => { const url = new URL(u); return url.host + url.pathname.replace(/\/$/, ''); };
   const ciudadGrupo = (w) => (w.ciudad === 'Portoviejo' || w.ciudad === 'Manta' ? w.ciudad : 'otras');
 
-  const webs = C.webs.map((w, i) => {
+  function prepararWeb(w, i, catalogo) {
     const foto = w.imagen || (w.enlaces[0].url.startsWith('/demos/') ? `/assets/${w.id}/og.jpg` : '');
     return {
       ...w,
+      mono: w.mono ?? '',
       n: i + 1,
-      busca: sinAcentos([w.nombre, w.detalle, C.rubros[w.rubro], w.ciudad || '', C.tipos[w.tipo].nombre].join(' ')),
+      busca: sinAcentos([w.nombre, w.detalle, catalogo.rubros[w.rubro], w.ciudad || '', catalogo.tipos[w.tipo].nombre].join(' ')),
+      colores: w.colores.map((color) => /^#[\da-f]{3,8}$/i.test(color) ? color : 'transparent'),
       enlaces: w.enlaces.map((enlace) => ({ ...enlace, url: urlDemo(enlace.url) })),
       imagen: foto ? urlDemo(foto) : '',
     };
-  });
+  }
 
-  /* ── Lo nuevo: las altas más recientes, sin mantener ninguna lista a mano ── */
-  const nuevas = webs.filter((w) => w.alta).sort((a, b) => b.alta.localeCompare(a.alta) || a.n - b.n).slice(0, C.nuevo.cuantas);
-  const esNueva = new Set(nuevas.map((w) => w.id));
+  /* ── Fechas de alta en Ecuador ── */
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const hoy = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10); // día en Ecuador
   function salio(alta) {
@@ -85,18 +91,20 @@
   /* ── Controles ── */
   function botones(cont, clave, opciones, clase) {
     cont.innerHTML = opciones.map(([v, t]) => `<button type="button" class="${clase}" data-${clave}="${esc(v)}" aria-pressed="${filtro[clave] === v}">${esc(t)} <small></small></button>`).join('');
-    cont.addEventListener('click', (e) => {
+    cont.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return;
       filtro[clave] = b.dataset[clave]; pintar(true);
-    });
+    };
   }
-  botones($('#f-tipo'), 'tipo', [['todas', 'Todas'], ['nuevo', C.nuevo.corto], ...ORDEN_TIPOS.map((t) => [t, C.tipos[t].corto])], 'pestana');
   botones($('#f-ciudad'), 'ciudad', [['todas', 'Todas las ciudades'], ['Portoviejo', 'Portoviejo'], ['Manta', 'Manta'], ['otras', 'Otras o sin ciudad']], 'chip');
-  const rubrosUsados = Object.keys(C.rubros).filter((r) => webs.some((w) => w.rubro === r));
-  botones($('#f-rubro'), 'rubro', [['todos', 'Todos los rubros'], ...rubrosUsados.map((r) => [r, C.rubros[r]])], 'chip');
   const selEstado = $('#f-estado');
-  selEstado.innerHTML = [['todos', 'Todos'], ...Object.entries(C.estados)].map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('');
-  selEstado.value = filtro.estado;
+  function pintarControles() {
+    botones($('#f-tipo'), 'tipo', [['todas', 'Todas'], ['nuevo', C.nuevo.corto], ...Object.entries(C.tipos).map(([id, tipo]) => [id, tipo.corto])], 'pestana');
+    const rubrosUsados = Object.entries(C.rubros).filter(([id]) => webs.some((w) => w.rubro === id));
+    botones($('#f-rubro'), 'rubro', [['todos', 'Todos los rubros'], ...rubrosUsados], 'chip');
+    selEstado.innerHTML = [['todos', 'Todos'], ...Object.entries(C.estados)].map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+    selEstado.value = filtro.estado;
+  }
   selEstado.addEventListener('change', () => { filtro.estado = selEstado.value; pintar(true); });
   const inTexto = $('#f-texto');
   inTexto.value = filtro.texto;
@@ -160,6 +168,8 @@
   /* ── Pintar resultados ── */
   const resultados = $('#resultados');
   function pintar(cambio) {
+    if (cambio) guardarURL();
+    if (!C) return;
     // contadores de cada control, según los demás filtros
     const contar = (clave, valor, fn) => webs.filter((w) => pasa(w, clave) && fn(w, valor)).length;
     document.querySelectorAll('[data-tipo]').forEach((b) => { const v = b.dataset.tipo; b.setAttribute('aria-pressed', filtro.tipo === v); b.querySelector('small').textContent = contar('tipo', v, (w, x) => x === 'todas' || (x === 'nuevo' ? esNueva.has(w.id) : w.tipo === x)); });
@@ -174,18 +184,17 @@
         <div class="grupo-cabeza"><div><h2 id="h-nuevo">${esc(C.nuevo.nombre)}</h2><p>${esc(C.nuevo.bajada)}</p></div><span class="grupo-n" aria-hidden="true">${String(delDia.length).padStart(2, '0')}</span></div>
         <div class="estrenos">${delDia.map(estreno).join('')}</div>
       </section>` : '';
-    const tipos = soloNuevo ? [] : ORDEN_TIPOS.filter((t) => lista.some((w) => w.tipo === t));
+    const tipos = soloNuevo ? [] : Object.keys(C.tipos).filter((t) => lista.some((w) => w.tipo === t));
     resultados.innerHTML = bloqueNuevo + tipos.map((t) => {
       const grupo = lista.filter((w) => w.tipo === t);
       const info = C.tipos[t];
-      return `<section class="grupo" id="tipo-${t}" aria-labelledby="h-${t}">
-        <div class="grupo-cabeza"><div><h2 id="h-${t}">${esc(info.nombre)}</h2><p>${esc(info.bajada)}</p></div><span class="grupo-n" aria-hidden="true">${String(grupo.length).padStart(2, '0')}</span></div>
+      return `<section class="grupo" id="tipo-${esc(t)}" aria-labelledby="h-${esc(t)}">
+        <div class="grupo-cabeza"><div><h2 id="h-${esc(t)}">${esc(info.nombre)}</h2><p>${esc(info.bajada)}</p></div><span class="grupo-n" aria-hidden="true">${String(grupo.length).padStart(2, '0')}</span></div>
         <div class="rejilla">${grupo.map(tarjeta).join('')}</div>
       </section>`;
     }).join('');
     $('#vacio').hidden = lista.length > 0;
     $('#resumen').textContent = activos ? `${lista.length} de ${webs.length} webs con estos filtros.` : `${webs.length} webs en ${tipos.length} grupos. Toca una tarjeta para abrirla en una pestaña nueva.`;
-    if (cambio) guardarURL();
   }
 
   /* ── Copiar enlace ── */
@@ -202,29 +211,31 @@
   });
 
   /* ── Portada: cifras, cinta y bits ── */
-  const cuenta = (t) => webs.filter((w) => w.tipo === t).length;
-  const cifras = [
-    [webs.length, 'webs en total'],
-    [cuenta('propuesta'), 'propuestas'],
-    [cuenta('plantilla') + cuenta('menu'), 'plantillas y menús'],
-    [webs.filter((w) => w.estado === 'publicada' || w.estado === 'en-produccion').length, 'publicadas'],
-  ];
-  $('#cifras').innerHTML = cifras.map(([n, t]) => `<div><dt>${t}</dt><dd data-n="${n}">${n}</dd></div>`).join('');
-  if (!reducir.matches) {
-    document.querySelectorAll('#cifras dd').forEach((dd) => {
-      const fin = +dd.dataset.n; const t0 = performance.now() + 300;
-      dd.textContent = '0';
-      const paso = (t) => { const p = Math.min(1, Math.max(0, (t - t0) / 1100)); dd.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(paso); };
-      requestAnimationFrame(paso);
-    });
-  }
   document.querySelectorAll('h1 .linea').forEach((l, i) => l.style.setProperty('--i', i));
-  const nombres = webs.filter((w) => !['plantilla', 'menu'].includes(w.tipo)).map((w) => `<span>${esc(w.nombre)}</span>`).join('');
   const cinta = $('#cinta');
-  cinta.innerHTML = nombres + nombres;
-  // Velocidad constante (px por segundo) sin importar cuántas webs haya.
   const ritmoCinta = () => cinta.style.setProperty('--cinta-t', Math.round(cinta.scrollWidth / 2 / (window.innerWidth < 700 ? 34 : 48)) + 's');
-  ritmoCinta(); document.fonts?.ready.then(ritmoCinta);
+  document.fonts?.ready.then(ritmoCinta);
+  function pintarPortada(animar) {
+    const cuenta = (t) => webs.filter((w) => w.tipo === t).length;
+    const cifras = [
+      [webs.length, 'webs en total'],
+      [cuenta('propuesta'), 'propuestas'],
+      [cuenta('plantilla') + cuenta('menu'), 'plantillas y menús'],
+      [webs.filter((w) => w.estado === 'publicada' || w.estado === 'en-produccion').length, 'publicadas'],
+    ];
+    $('#cifras').innerHTML = cifras.map(([n, t]) => `<div><dt>${t}</dt><dd data-n="${n}">${n}</dd></div>`).join('');
+    if (animar && !reducir.matches) {
+      document.querySelectorAll('#cifras dd').forEach((dd) => {
+        const fin = +dd.dataset.n; const t0 = performance.now() + 300;
+        dd.textContent = '0';
+        const paso = (t) => { const p = Math.min(1, Math.max(0, (t - t0) / 1100)); dd.textContent = Math.round(fin * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(paso); };
+        requestAnimationFrame(paso);
+      });
+    }
+    const nombres = webs.filter((w) => !['plantilla', 'menu'].includes(w.tipo)).map((w) => `<span>${esc(w.nombre)}</span>`).join('');
+    cinta.innerHTML = nombres + nombres;
+    ritmoCinta();
+  }
 
   const bits = $('.bits');
   const LUCES = ['#e0433f', '#f2c05a', '#6fd39a', '#9fd3ff', '#fff3d6'];
@@ -373,25 +384,74 @@
   window.addEventListener('resize', () => { if (esNavidad()) nieve(true); });
   reducir.addEventListener?.('change', () => nieve(esNavidad()));
 
-  /* ── Pestaña vieja: iOS la guarda en memoria; al volver a ella se recarga si hay webs nuevas ── */
-  const huella = (t) => (t.match(/\balta: '[^']+'/g) || []).length + '|' + (t.match(/\balta: '[^']+'/g) || []).sort().pop();
-  const actual = webs.length + "|alta: '" + nuevas[0].alta + "'";
-  let revisado = Date.now();
-  async function revisarNuevas() {
-    if (document.hidden || Date.now() - revisado < 60000 || inTexto.value) return;
-    revisado = Date.now();
-    try {
-      const r = await fetch('/galeria/catalogo.js', { cache: 'no-store' });
-      const t = r.ok ? await r.text() : '';
-      if (t.includes('MANABIT_CATALOGO') && huella(t) !== actual) location.reload();
-    } catch (e) {}
-  }
-  document.addEventListener('visibilitychange', revisarNuevas);
-  window.addEventListener('pageshow', (e) => { if (e.persisted) revisarNuevas(); });
+  /* ── Catálogo publicado por la galería original ── */
+  const fuente = new URL('galeria/catalogo.json', origenDemos);
+  const claveCopia = 'manabit-galeria-catalogo-v1';
+  const estadoCatalogo = $('#estado-catalogo');
+  const reintentar = $('#reintentar');
+  let ultimaVersion, consultando = false;
 
-  /* ── Inicio ── */
-  const [a, m, d] = nuevas[0].alta.slice(0, 10).split('-');
-  $('#actualizado').textContent = `Última web agregada el ${+d} de ${MESES[+m - 1]} de ${a}`;
+  function mostrarCatalogo(texto) {
+    const catalogo = JSON.parse(texto);
+    if (!Array.isArray(catalogo?.webs) || !catalogo.tipos || !catalogo.rubros || !catalogo.estados || !catalogo.nuevo) {
+      throw new Error('Formato de catálogo desconocido');
+    }
+    const lista = catalogo.webs.map((w, i) => prepararWeb(w, i, catalogo));
+    const recientes = lista.filter((w) => w.alta).sort((a, b) => b.alta.localeCompare(a.alta) || a.n - b.n).slice(0, catalogo.nuevo.cuantas);
+    C = catalogo;
+    webs = lista;
+    nuevas = recientes;
+    esNueva = new Set(nuevas.map((w) => w.id));
+    pintarControles();
+    const primeraCarga = ultimaVersion === undefined;
+    pintarPortada(primeraCarga);
+    pintar(false);
+    const pie = $('#actualizado');
+    if (nuevas.length) {
+      const [a, m, d] = nuevas[0].alta.slice(0, 10).split('-');
+      pie.textContent = `Última web agregada el ${+d} de ${MESES[+m - 1]} de ${a}`;
+    } else {
+      pie.textContent = '';
+    }
+    ultimaVersion = texto;
+    if (primeraCarga && location.hash.startsWith('#tipo-')) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+  }
+
+  async function actualizarCatalogo() {
+    if (consultando || document.hidden) return;
+    consultando = true;
+    try {
+      const respuesta = await fetch(fuente, { cache: 'no-cache', credentials: 'omit', signal: AbortSignal.timeout(12000) });
+      if (!respuesta.ok) throw new Error('Catálogo no disponible');
+      const texto = await respuesta.text();
+      if (texto !== ultimaVersion) {
+        mostrarCatalogo(texto);
+        try { localStorage.setItem(claveCopia, texto); } catch {}
+      }
+      estadoCatalogo.hidden = true;
+      reintentar.hidden = true;
+    } catch {
+      if (!ultimaVersion) {
+        try {
+          const copia = localStorage.getItem(claveCopia);
+          if (copia) mostrarCatalogo(copia);
+        } catch {}
+      }
+      estadoCatalogo.textContent = ultimaVersion ? 'Mostrando la última copia disponible.' : 'No se pudo cargar el catálogo.';
+      estadoCatalogo.hidden = false;
+      reintentar.hidden = false;
+    } finally {
+      consultando = false;
+    }
+  }
+
   aplicarTema(esNavidad(), false);
-  pintar(false);
+  actualizarCatalogo();
+  reintentar.addEventListener('click', actualizarCatalogo);
+  document.addEventListener('visibilitychange', actualizarCatalogo);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) actualizarCatalogo(); });
+  window.addEventListener('online', actualizarCatalogo);
+  setInterval(actualizarCatalogo, 60000);
 })();

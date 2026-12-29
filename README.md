@@ -26,7 +26,7 @@ Tres páginas:
 
 Aparte, `/anio-viejo` es una herramienta gratuita e independiente (`public/anio-viejo/index.html`, sin React): arma el prompt para crear un monigote de año viejo en Gemini. Sus redes se editan en la constante `REDES` del mismo archivo.
 
-El menú y la sección Trabajos enlazan a `/galeria`. El módulo estático conserva el catálogo y el diseño de [Manabit Propuestas](https://manabit-propuestas.pages.dev/). Para incorporar nuevas webs, actualiza `public/galeria/catalogo.js` desde el archivo del mismo nombre en `propuestas-manabit-enero/public/galeria/`. Las demos y sus portadas se sirven desde sus direcciones originales. El modo Navidad se activa en diciembre y hasta el 6 de enero, y el interruptor recuerda la elección del visitante.
+El menú y la sección Trabajos enlazan a `/galeria`. Agrega cada web en `public/galeria/catalogo.js` del repositorio `propuestas-manabit-enero` y publica la galería original. Manabit consulta su [catálogo público](https://manabit-propuestas.pages.dev/galeria/catalogo.json) al abrir la página, al volver a la pestaña y cada minuto mientras está visible. Las demos y sus portadas conservan sus direcciones originales. El modo Navidad se activa en diciembre y hasta el 6 de enero, y el interruptor recuerda la elección del visitante.
 
 ## Qué incluye
 
