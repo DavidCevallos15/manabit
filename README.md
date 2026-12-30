@@ -24,7 +24,7 @@ La sección Trabajos y el pie enlazan a `/galeria`. Agrega cada web en `public/g
 
 ## Stack
 
-Next.js 16 con exportación estática, React 19, TypeScript estricto y Tailwind CSS v4. Sin librerías de animación: el movimiento es CSS y se apaga con movimiento reducido. JavaScript propio solo en los dos ejemplos interactivos, la medición y las reseñas. Fuentes locales: Bricolage Grotesque y JetBrains Mono.
+Next.js 16 con exportación estática, React 19, TypeScript estricto y Tailwind CSS v4. Sin librerías de animación: el movimiento es CSS y se apaga con movimiento reducido. Las dos escenas fijadas (`Order` y `Work`) reciben el avance del scroll en la variable `--p` (`src/lib/useScene.ts`) y el resto lo calcula el CSS. Fuentes locales: Bricolage Grotesque y JetBrains Mono.
 
 ## Desarrollo
 
@@ -44,7 +44,8 @@ python -m http.server 4173 --directory out           # solo /, /galeria y /anio-
 - `src/content/demos.ts`: preguntas y opciones de los ejemplos interactivos.
 - `src/content/faq.ts` y `classes.ts`: preguntas frecuentes y clases.
 - `src/lib/site.ts`: teléfono, correo, redes y rutas.
-- `public/media/work/`: capturas de trabajos y foto de David.
+- `public/media/work/`: por cada trabajo, un video corto (`.mp4`, 1024 px, menos de 800 KB) y su primer cuadro (`.webp`). La lista está en `src/sections/home/Work.tsx`; si cambia la cantidad, ajusta el `5` y el `4` de `--travel` en `globals.css`.
+- `src/sections/home/Order.tsx`: mensajes de la escena que se ordena al bajar.
 - `public/opengraph-image.png`: imagen al compartir (1200 × 630). Rehacerla si cambia el precio.
 
 Los precios no se inventan: un servicio sin precio confirmado no se publica.

@@ -5,7 +5,7 @@ import { SERVICES_PATH } from "@/lib/site";
 
 export function Pricing() {
   return (
-    <Section id="precios" className="flex flex-wrap gap-[clamp(40px,5vw,80px)]">
+    <Section tone="paper" id="precios" className="flex flex-wrap gap-[clamp(40px,5vw,80px)]">
       <div className="min-w-0 flex-[1_1_380px]">
         <H2>Precios completos, sin «pregúntame»</H2>
         <p className="mt-5 max-w-[32em] text-lg text-soft">

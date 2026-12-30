@@ -1,3 +1,4 @@
+import { FloatingCta } from "./FloatingCta";
 import { ManabitLogo } from "@/components/brand/ManabitLogo";
 import { Button } from "@/components/ui/Button";
 import { CLASSES_PATH, CLINIC_PATH, GALLERY_PATH, PRIVACY_PATH, SERVICES_PATH, WA_GENERAL, WORKSHOP_PATH, site } from "@/lib/site";
@@ -15,7 +16,7 @@ const LINKS = [
 
 export function SiteFooter({ invite = true }: { invite?: boolean }) {
   return (
-    <footer data-theme="night" id="contacto" className="bg-bg px-section-x pb-10 pt-section-y text-fg [--manabit-bit:var(--accent)]">
+    <footer data-theme="night" id="contacto" className="bg-bg px-section-x overflow-clip pb-0 pt-section-y text-fg [--manabit-bit:var(--accent)]">
       {invite && (
         <div className="mb-[72px]">
           <h2 className="max-w-[13em] text-[clamp(2.375rem,5vw,4.75rem)] font-extrabold leading-none tracking-[-0.035em]">
@@ -36,6 +37,8 @@ export function SiteFooter({ invite = true }: { invite?: boolean }) {
           ))}
         </nav>
       </div>
+      <ManabitLogo variant="wordmark" title="" aria-hidden className="wordmark mt-14 h-auto w-full text-surface" />
+      <FloatingCta />
     </footer>
   );
 }
