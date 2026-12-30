@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/site-url.mjs",
+    "build": "next build && node scripts/site-url.mjs && node scripts/csp.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit"
   },

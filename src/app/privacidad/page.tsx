@@ -14,6 +14,8 @@ const TEXT: readonly (readonly [string, string])[] = [
   ["Las reseñas de las clases", "Si dejas una, guardo tu nombre, calificación y comentario en Google Firebase. Se publica después de que la apruebo."],
   ["Si te escribí primero", "Tomé el teléfono que tu negocio publica en Google, Facebook o Instagram para ofrecerte un servicio. Anoto de dónde salió y si respondiste. Si me dices que no, dejo de escribirte."],
   ["Si eres cliente", "Guardo tu nombre, teléfono, cotizaciones y pagos mientras trabajamos juntos y el tiempo que pida la ley tributaria. No vendo ni presto tus datos."],
+  ["Dónde guardo todo", "La lista de negocios, las cotizaciones y los pagos están en una base de datos de Supabase, en Estados Unidos. Solo entro yo, con mi correo. La web se publica con Vercel, que recibe tu dirección IP al abrirla. Bajo copias de seguridad que guardo yo."],
+  ["Si algo falla", "Si alguien accede a tus datos sin permiso y eso te pone en riesgo, te aviso a ti y a la Superintendencia de Protección de Datos Personales."],
   ["Tus derechos", "Puedes pedirme que te muestre, corrija o borre tus datos, o que deje de usarlos. También puedes reclamar ante la Superintendencia de Protección de Datos Personales del Ecuador."],
 ];
 

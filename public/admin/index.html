@@ -18,7 +18,8 @@
 <dialog id="dlg" aria-labelledby="dlgT"></dialog>
 <div id="toast" class="toast cut" role="status" hidden></div>
 <section id="gate" class="gate" aria-labelledby="gateT"><img src="/ciudad/hero-night.svg" alt=""><svg viewBox="0 0 210.77 48" role="img" aria-label="manabit" id="gateLogo"></svg><h1 id="gateT">Abriendo…</h1><p id="gateP" role="status"></p>
-<form id="gateF" hidden><label for="gateE">Tu correo<input id="gateE" type="email" autocomplete="email" required></label><button class="btn">Enviarme el enlace</button></form></section>
+<form id="gateF" hidden><label for="gateE">Tu correo<input id="gateE" type="email" autocomplete="email" required></label><button class="btn">Enviarme el enlace</button></form>
+<form id="gateM" hidden><label for="gateC">Código de seis números<input id="gateC" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button class="btn">Entrar</button></form></section>
 <noscript>Este panel necesita JavaScript.</noscript>
 <script src="/admin/supabase.js"></script>
 <script src="/admin/jspdf.js" defer></script>

@@ -157,7 +157,7 @@
   function estreno(w, i) {
     const [c1, c2, c3] = w.colores, principal = w.enlaces[0], img = w.imagen;
     return `<article class="estreno${i ? '' : ' estreno-1'}" style="--c1:${c1};--c2:${c2};--c3:${c3}">
-      <a class="estreno-foto" href="${esc(principal.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span>${esc(w.mono)}</span>${img ? `<img src="${esc(img)}" alt="" width="1200" height="630" ${i ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"'} onerror="this.remove()">` : ''}</a>
+      <a class="estreno-foto" href="${esc(principal.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span>${esc(w.mono)}</span>${img ? `<img src="${esc(img)}" alt="" width="1200" height="630" ${i ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"'}>` : ''}</a>
       <div class="estreno-texto"><time datetime="${esc(w.alta)}">${esc(salio(w.alta))}</time>
         <h3><a href="${esc(principal.url)}" target="_blank" rel="noopener">${esc(w.nombre)}<span class="sr">, abrir en una pestaña nueva</span></a></h3>
         <p class="detalle">${esc(w.detalle)}</p>${i ? '' : `<p class="nota">${esc(w.nota)}</p><span class="boton" aria-hidden="true">Abrir ${esc(w.nombre)} ${FLECHA}</span>`}
@@ -201,6 +201,8 @@
   const aviso = $('#aviso');
   let tAviso;
   function avisar(t) { aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove('ver'), 2200); }
+  // Una foto que no carga se quita y queda el monograma.
+  resultados.addEventListener('error', (e) => { if (e.target.matches?.('.estreno-foto img')) e.target.remove(); }, true);
   resultados.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-copiar]'); if (!b) return;
     const url = b.dataset.copiar;

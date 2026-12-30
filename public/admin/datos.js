@@ -47,17 +47,40 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     },
   };
-  window.manabit = { use: async (que) => ({ db, downloads })[que] ?? null };
+  /* Segundo factor (código de una app) y copia de los datos. */
+  const seguridad = {
+    activo: async () => !!falla(await sb.auth.mfa.listFactors()).totp.length,
+    empezar: async () => {
+      // Un intento a medias deja un factor sin verificar que impide crear otro.
+      for (const f of falla(await sb.auth.mfa.listFactors()).all) if (f.status === 'unverified') falla(await sb.auth.mfa.unenroll({ factorId: f.id }));
+      const f = falla(await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Celular', issuer: 'Manabit' }));
+      return { id: f.id, qr: f.totp.qr_code, clave: f.totp.secret };
+    },
+    confirmar: async (factorId, code) => void falla(await sb.auth.mfa.challengeAndVerify({ factorId, code })),
+    copia: async () => {
+      const filas = [];
+      for (let i = 0; ; i += 1000) {
+        const parte = falla(await sb.from('docs').select('col,id,data,updated_at').order('col').order('id').range(i, i + 999));
+        filas.push(...parte);
+        if (parte.length < 1000) break;
+      }
+      const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil' }).format(new Date());
+      await downloads.save({ filename: `manabit-copia-${dia}.json`, data: new Blob([JSON.stringify({ hecha: new Date().toISOString(), docs: filas })], { type: 'application/json' }) });
+      return filas.length;
+    },
+  };
+  window.manabit = { seguridad, use: async (que) => ({ db, downloads })[que] ?? null };
 
-  const decir = (t, p, form) => { $('#gateT').textContent = t; $('#gateP').textContent = p; $('#gateF').hidden = !form; };
+  const decir = (t, p, form) => { $('#gateT').textContent = t; $('#gateP').textContent = p; $('#gateF').hidden = !form; $('#gateM').hidden = true; };
   const pedirCorreo = (p = 'Te llega un enlace al correo. Lo abres en este mismo navegador y ya estás dentro.') => decir('Admin de Manabit', p, true);
   $('#gateF').addEventListener('submit', async (e) => {
     e.preventDefault();
     const boton = $('#gateF button'), email = $('#gateE').value.trim();
     boton.disabled = true;
-    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/admin' } });
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + '/admin', shouldCreateUser: false } });
     boton.disabled = false;
-    if (error) pedirCorreo(error.status === 429 ? 'Ya se enviaron varios enlaces. Espera una hora e intenta de nuevo.' : 'No se pudo enviar el enlace. Revisa el correo e intenta de nuevo.');
+    // Un correo sin acceso recibe la misma respuesta que uno con acceso.
+    if (error && error.code !== 'otp_disabled' && error.code !== 'signup_disabled') pedirCorreo(error.status === 429 ? 'Ya se enviaron varios enlaces. Espera una hora e intenta de nuevo.' : 'No se pudo enviar el enlace. Revisa el correo e intenta de nuevo.');
     else decir('Revisa tu correo', `Si ${email} tiene acceso, te llega un enlace en un minuto. Mira también en spam.`, false);
   });
   $('#gateLogo').innerHTML = '';
@@ -66,9 +89,27 @@
     $('#gateLogo').replaceWith(document.adoptNode(s));
   }).catch(() => undefined);
 
-  let abierto = false;
-  const entrar = async () => {
+  const pedirCodigo = (p = 'Abre tu app de códigos y escribe el de Manabit.') => { decir('Un paso más', p, false); $('#gateM').hidden = false; $('#gateC').value = ''; $('#gateC').focus(); };
+  $('#gateM').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const boton = $('#gateM button');
+    boton.disabled = true;
+    try {
+      const [f] = falla(await sb.auth.mfa.listFactors()).totp;
+      await seguridad.confirmar(f.id, $('#gateC').value.trim());
+      await entrar();
+    } catch { pedirCodigo('Ese código no sirvió. Espera al siguiente e intenta de nuevo.'); }
+    boton.disabled = false;
+  });
+
+  let abierto = false, turno = Promise.resolve();
+  // De uno en uno: la sesión y el código avisan casi a la vez, y el panel no debe cargarse dos veces.
+  const entrar = () => (turno = turno.then(abrirPanel, abrirPanel));
+  const abrirPanel = async () => {
     if (abierto) return;
+    const nivel = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (nivel.error) return decir('No pude abrir tus datos', 'Revisa tu internet y recarga la página.', false);
+    if (nivel.data.nextLevel === 'aal2' && nivel.data.currentLevel !== 'aal2') { if ($('#gateM').hidden) pedirCodigo(); return; }
     // Con sesión pero sin permiso la base devuelve cero filas: se nota aquí y no se abre el panel vacío.
     const { count, error } = await sb.from('docs').select('id', { count: 'exact', head: true });
     if (error) return decir('No pude abrir tus datos', 'Revisa tu internet y recarga la página.', false);
