@@ -1,34 +1,62 @@
-import { H2, Section } from "@/components/ui/Section";
+"use client";
+import { useRef, type FocusEvent } from "react";
+import { Loop } from "@/components/motion/Loop";
 import { GALLERY_PATH } from "@/lib/site";
+import { useScene } from "@/lib/useScene";
 
 const DEMO = "https://manabit-propuestas.pages.dev/demos";
-const DEMOS = [
-  { name: "Dintel", about: "Demo para remodelación", image: "dintel", href: `${DEMO}/dintel/` },
-  { name: "Navaja Norte", about: "Demo para barbería", image: "navaja", href: `${DEMO}/navaja-norte/` },
-  { name: "Contrapared", about: "Demo para canchas, con reservas", image: "contrapared", href: `${DEMO}/contrapared/` },
+const WORK = [
+  { id: "restore", name: "Restore Chiropractic", kind: "Cliente", trade: "Consultorio en Charlotte, Estados Unidos", text: "Web en dos idiomas con acceso a sus citas.", href: "https://www.restorechiropracticcare.com/" },
+  { id: "dintel", name: "Dintel", kind: "Demostración", trade: "Remodelación", text: "La casa se desarma y se vuelve a armar mientras bajas.", href: `${DEMO}/dintel/` },
+  { id: "estudio-faro", name: "Estudio Faro", kind: "Demostración", trade: "Contadores", text: "Las facturas de una tormenta se ordenan y levantan un faro.", href: `${DEMO}/estudio-faro/` },
+  { id: "sereno", name: "Sereno", kind: "Demostración", trade: "Sombreros de paja toquilla", text: "Un sombrero se teje hebra por hebra hasta que amanece.", href: `${DEMO}/sereno/` },
+  { id: "tamarindo", name: "Tamarindo", kind: "Demostración", trade: "Autolavado", text: "La camioneta llega con lodo y el ticket suma cada servicio.", href: `${DEMO}/tamarindo/` },
 ] as const;
-const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
+/** En pantallas anchas la fila avanza de lado con el scroll; en el celular se desliza con el dedo. */
 export function Work() {
+  const section = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  useScene(section);
+
+  /** Con teclado: lleva la página hasta la pieza enfocada. */
+  const onFocus = (e: FocusEvent<HTMLDivElement>) => {
+    const s = section.current, t = track.current;
+    if (!s || !t || !s.dataset.scene || window.innerWidth < 1024 || !e.target.matches(":focus-visible")) return;
+    const card = e.target.closest<HTMLElement>("article");
+    if (!card) return;
+    const travel = t.scrollWidth - window.innerWidth;
+    const share = Math.min(1, card.offsetLeft / Math.max(1, travel));
+    window.scrollTo({ top: s.offsetTop + share * (s.offsetHeight - window.innerHeight) });
+  };
+
   return (
-    <Section tone="paper" id="trabajos">
-      <H2>Trabajos que puedes abrir y tocar</H2>
-      <div className="mt-11 flex flex-wrap gap-7">
-        <a href="https://www.restorechiropracticcare.com/" {...external} className="group flex min-w-0 flex-[2_1_560px] flex-col gap-3.5">
-          <div className="cut"><img src="/media/work/restore.webp" alt="Portada de la web de Restore Chiropractic" width={1200} height={675} loading="lazy" className="expand aspect-video w-full object-cover" /></div>
-          <span><b className="text-[1.3125rem] underline-offset-4 group-hover:underline">Restore Chiropractic</b><br />Cliente en Charlotte, Estados Unidos. Web en dos idiomas con acceso a sus citas.</span>
-        </a>
-        <div className="grid min-w-0 flex-[1_1_320px] content-start gap-5">
-          {DEMOS.map((d) => (
-            <a key={d.name} href={d.href} {...external} className="group grid grid-cols-[clamp(110px,34%,148px)_minmax(0,1fr)] items-center gap-4">
-              <img src={`/media/work/${d.image}.webp`} alt="" width={296} height={208} loading="lazy" className="cut-sm h-[104px] w-full bg-white object-cover" />
-              <span><b className="text-lg underline-offset-4 group-hover:underline">{d.name}</b><br />{d.about}</span>
-            </a>
-          ))}
-          <p className="text-[15px] text-muted">Las demos son marcas inventadas para mostrar cómo funcionaría la tuya.</p>
+    <section ref={section} id="trabajos" data-theme="night" className="work bg-bg text-fg" aria-labelledby="trabajos-titulo">
+      <div className="work-stage">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-section-x">
+          <h2 id="trabajos-titulo" className="text-[clamp(2.125rem,3.8vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">Trabajos que puedes abrir y tocar</h2>
           <a href={GALLERY_PATH} className="inline-flex min-h-11 items-center font-bold underline underline-offset-[5px]">Ver toda la galería</a>
         </div>
+        <div ref={track} onFocus={onFocus} className="work-track">
+          {WORK.map((w) => (
+            <article key={w.id} className="work-card">
+              <a href={w.href} target="_blank" rel="noopener noreferrer" className="group block">
+                <div className="cut-lg overflow-hidden bg-surface">
+                  <Loop src={`/media/work/${w.id}.mp4`} poster={`/media/work/${w.id}.webp`} className="work-media" />
+                </div>
+                <div className="mt-5 grid gap-x-8 gap-y-1 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+                  <div>
+                    <h3 className="text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.02em] underline-offset-[6px] group-hover:underline">{w.name}</h3>
+                    <p className="mt-1 text-muted">{w.kind}. {w.trade}</p>
+                  </div>
+                  <p className="text-lg text-soft">{w.text}</p>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className="px-section-x text-[15px] text-muted">Las demostraciones son marcas inventadas: muestran hasta dónde puede llegar la tuya.</p>
       </div>
-    </Section>
+    </section>
   );
 }
