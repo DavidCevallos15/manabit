@@ -12,21 +12,22 @@ const NAV = [
 ] as const;
 
 /** Sin JavaScript: el menú del celular es un <details>. */
-export function SiteHeader({ tone = "night", overlay = false }: { tone?: "night" | "paper"; overlay?: boolean }) {
+export function SiteHeader({ tone = "night", overlay = false, sky = false }: { tone?: "night" | "paper"; overlay?: boolean; sky?: boolean }) {
   return (
-    <header data-theme={tone} className={cn("inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-section-x py-5 text-fg [--manabit-bit:var(--accent)]", overlay ? "absolute" : "relative bg-bg")}>
-      <a href="/" aria-label="Manabit, inicio" className="shrink-0">
+    <header data-theme={tone} className={cn("inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-section-x py-5 text-fg sm:gap-4 [--manabit-bit:var(--accent)]", overlay ? "absolute" : "relative bg-bg", sky && "sky")}>
+      <a href="/" aria-label="Manabit, inicio" className={cn("relative shrink-0", overlay && "cut-sm -ml-2 bg-bg px-2 py-2 sm:-ml-3 sm:px-3")}>
         <ManabitLogo className="h-8 w-auto sm:h-9" />
+        {sky && <img src="/galeria/santa-hat.svg" alt="" width={38} height={28} className="only-xmas logo-hat" />}
       </a>
-      <nav aria-label="Principal" className="hidden gap-7 font-semibold lg:flex">
+      <nav aria-label="Principal" className={cn("hidden gap-7 font-semibold lg:flex", overlay && "cut-sm bg-bg px-6")}>
         {NAV.map((n) => (
           <a key={n.href} href={n.href} className="py-2.5 underline-offset-4 hover:underline">{n.label}</a>
         ))}
       </nav>
       <div className="flex items-center gap-2">
-        <Button href={WA_GENERAL} place="encabezado">Escríbeme</Button>
+        <Button href={WA_GENERAL} place="encabezado" className="max-[380px]:px-3.5">Escríbeme</Button>
         <details className="group lg:hidden">
-          <summary aria-label="Menú" className="grid size-11 cursor-pointer list-none place-items-center [&::-webkit-details-marker]:hidden">
+          <summary aria-label="Menú" className="cut-sm grid size-11 cursor-pointer bg-bg list-none place-items-center [&::-webkit-details-marker]:hidden">
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden>
               <path className="group-open:hidden" d="M3 7h18M3 17h18" />
               <path className="hidden group-open:block" d="M5 5l14 14M5 19L19 5" />

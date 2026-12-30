@@ -1,4 +1,4 @@
-import { buildCity, type City, type CitySpec } from "./city";
+import { buildCity, carSprites, type Car, type City, type CitySpec } from "./city";
 
 /** Cada encuadre tiene versión apaisada y vertical. */
 const SPECS = {
@@ -43,8 +43,34 @@ export function citySvg(file: string): string {
   const c = cityPlan(name);
   const k = TONES[tone];
   const path = (d: string, cls: string) => (d ? `<path class="${cls}" d="${d}"/>` : "");
-  const buildings = c.buildings
-    .map((b) => `<g class="cb${b.mine ? " me" : ""}">${path(b.dark, "d")}${path(b.light, "l")}${path(b.top, `t t${b.tone}`)}${path(b.windows, "w")}</g>`)
+  const n = (v: number) => Math.round(v * 10) / 10;
+  // Sin animación (imagen fija) cada carro queda estacionado en su tramo; .city-live lo pone en marcha.
+  const car = (r: Car) => {
+    const f = (-r.delay % r.seconds) / r.seconds;
+    const at = [r.from[0] + (r.to[0] - r.from[0]) * f, r.from[1] + (r.to[1] - r.from[1]) * f] as const;
+    return `<use class="car" href="#${r.sprite}" transform="translate(${n(at[0])} ${n(at[1])})" style="--ax:${n(r.from[0])}px;--ay:${n(r.from[1])}px;--bx:${n(r.to[0])}px;--by:${n(r.to[1])}px;--d:${r.seconds}s;--w:${r.delay}s"/>`;
+  };
+  const layers = c.layers
+    .map((l) => l.buildings.map((b) => `<g class="cb${b.mine ? " me" : ""}">${path(b.dark, "d")}${path(b.light, "l")}${path(b.top, `t t${b.tone}`)}${path(b.windows, "w")}</g>`).join("") + l.cars.map(car).join(""))
     .join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${c.width} ${c.height}" preserveAspectRatio="xMidYMid slice"><style>.t0{fill:${k.top}}.t1{fill:${k.top1}}.t2{fill:${k.top2}}.l{fill:${k.light}}.d{fill:${k.dark}}.w{fill:${k.win}}.k{fill:${k.park}}.n{stroke:${k.lane};stroke-width:2.5;fill:none}.me .t{fill:#f08a74}.me .l{fill:#d4573f}.me .d{fill:#a63d2a}.me .w{fill:#eeebda}</style>${path(c.parks, "k")}${path(c.lanes, "n")}${buildings}</svg>`;
+  const used = new Set([...c.layers.flatMap((l) => l.cars), ...c.avenue].map((r) => r.sprite));
+  const defs = carSprites().filter((s) => used.has(s.id)).map((s) => `<g id="${s.id}">${s.faces.map((x) => path(x.d, x.cls)).join("")}</g>`).join("");
+  const fill = (cls: string, name: string, color: string) => `.${cls}{fill:var(--c-${name},${color})}`;
+  const paint = CARS.map(([t, l, d], i) => `.a${i}t{fill:${t}}.a${i}l{fill:${l}}.a${i}d{fill:${d}}`).join("");
+  const style = [
+    fill("t0", "t0", k.top), fill("t1", "t1", k.top1), fill("t2", "t2", k.top2), fill("l", "l", k.light), fill("d", "d", k.dark), fill("w", "w", k.win), fill("k", "k", k.park),
+    `.n{stroke:var(--c-n,${k.lane});stroke-width:2.5;fill:none}.me .t{fill:#f08a74}.me .l{fill:#d4573f}.me .d{fill:#a63d2a}.me .w{fill:#eeebda}`,
+    `${paint}.gt,.gl{fill:#3a3e66}.gd{fill:#282b4a}.hl{fill:#fff3c9}.tl{fill:#d4573f}.beam{fill:#fff3c9;opacity:var(--c-beam,${tone === "night" ? 0.2 : 0})}`,
+  ].join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${c.width} ${c.height}" preserveAspectRatio="xMidYMid slice"><style>${style}</style><defs>${defs}</defs>${path(c.parks, "k")}${path(c.lanes, "n")}${layers}${c.avenue.map(car).join("")}</svg>`;
 }
+
+/** Colores de los vehículos: techo, lado claro y lado oscuro. El 2 es el taxi amarillo y el 5 el bus. */
+const CARS = [
+  ["#eeebda", "#c9c5b2", "#a19d8b"],
+  ["#a9abcb", "#7d80ab", "#555883"],
+  ["#f2c05a", "#cf9b3a", "#9d7327"],
+  ["#dfe3ee", "#b4b9cf", "#8388a6"],
+  ["#7fa8b8", "#5a8394", "#3e6070"],
+  ["#8f93c4", "#6a6ea6", "#eeebda"],
+] as const;

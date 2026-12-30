@@ -11,7 +11,7 @@ export function ClassesHero() {
       title="Haz tus deberes más rápido con inteligencia artificial"
       text={`Una clase en vivo, paso a paso y desde cero, con la cuenta de Google que ya te dio tu instituto. La dicta el ${CLASS.teacher}.`}
     >
-      <Button href={CTA_CLASS} size="lg" place="clases-inicio" className="!bg-accent !text-bg">Apartar mi cupo</Button>
+      <Button href={CTA_CLASS} size="lg" place="clases-inicio" className="cta">Apartar mi cupo</Button>
       <a href={`#${REVIEWS_ANCHOR}`} className="inline-flex min-h-11 items-center font-bold underline underline-offset-[6px]">Dejar mi reseña</a>
     </PageHero>
   );

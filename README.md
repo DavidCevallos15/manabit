@@ -18,9 +18,18 @@ Web de Manabit Sistemas, la marca de [David Cevallos](https://davidcevallos.me) 
 | `/privacidad` | Qué datos se usan y cómo pedir que se borren |
 | `/galeria`, `/anio-viejo` | Páginas independientes en `public/`, sin React |
 
-## Fondo de ciudad
+## La ciudad
 
-`src/lib/city.ts` dibuja un plano inventado con manzanas de esquinas cortadas, como el logo, y deja libre la zona del texto. Los encuadres y colores están en `src/lib/city-scenes.ts`; al compilar, `/ciudad/[file]` los guarda como SVG. El edificio coral es «Tu negocio» y los cuadros claros que llegan son mensajes. Para mover la plaza o el negocio cambia `plazas` y `target` del encuadre.
+`src/lib/city.ts` dibuja un plano inventado con manzanas de esquinas cortadas, como el logo, y deja libre la zona del texto. También reparte los carros: van entre fila y fila de edificios, por eso pasan por detrás de los altos. Los encuadres y colores están en `src/lib/city-scenes.ts`; al compilar, `/ciudad/[file]` los guarda como SVG.
+
+- `CityLive` cambia la imagen quieta por el mismo SVG en línea. Se detiene fuera de pantalla y se aligera sola en equipos lentos.
+- `src/lib/sky.ts` decide antes de pintar si es de día, de noche o con lluvia, y qué fiesta toca. Los sectores y las fechas se cambian ahí.
+- El clima sale de MET Norway (CC BY 4.0, crédito en el diálogo del sector) y se guarda una hora en el navegador.
+- Para revisar o grabar: `/?cielo=dia|noche|lluvia|noche-lluvia&fiesta=navidad|finde|carnaval|amor|fiesta|patria&carga=1`. Con `fiesta=0` se ve sin fiesta.
+
+## Admin
+
+`/admin` es una página estática (`public/admin/`, sin React) con sus datos en Supabase, proyecto «Manabit». Solo entra el correo que está en `private.owners`, con un enlace al correo; las reglas están en `supabase/migrations`. En Supabase, Authentication > URL Configuration debe tener `https://manabitsistemas.vercel.app/admin` como Site URL.
 
 Aparte, `/anio-viejo` es una herramienta gratuita e independiente (`public/anio-viejo/index.html`, sin React): arma el prompt para crear un monigote de año viejo en Gemini. Sus redes se editan en la constante `REDES` del mismo archivo.
 

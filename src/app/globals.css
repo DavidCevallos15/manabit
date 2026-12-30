@@ -40,6 +40,22 @@
   color-scheme: light;
 }
 
+/* El cielo de la portada y del cierre: de noche usa el tema noche; de día, el vainilla; con lluvia de día, uno nublado. */
+.sky { --cta: #f08a74; --cta-fg: #1c1e35; }
+[data-sky="day"] .sky {
+  --bg: #eeebda; --fg: #282b4a; --muted: #55587a; --soft: #45486c; --surface: #dfdbc6; --line: rgb(40 43 74 / 0.14);
+  --card: #282b4a; --card-fg: #eeebda; --card-muted: #b9b7b8; --card-accent: #f08a74; --card-chip: #3a3e66;
+  --accent: #d4573f; --accent-ink: #a63d2a; --lane: #a9a48b; --cta: #a63d2a; --cta-fg: #fffdf3;
+  --c-t0: #f7f5e9; --c-t1: #f2efe0; --c-t2: #fbf9f0; --c-l: #dcd8c2; --c-d: #cbc6ad; --c-w: #a9a58e; --c-k: #dbe0c4; --c-n: #cfcab2; --c-beam: 0;
+  --road: #55587a; --wall: #dcd8c2; --wall-2: #cbc6ad; --glass: #b4b9cf; --lit: #f7f5e9; color-scheme: light;
+}
+[data-sky="rain"] .sky {
+  --bg: #3d4166; --fg: #f4f2e6; --muted: #cfcdd0; --soft: #e2e0dc; --surface: #4d5279; --line: rgb(238 235 218 / 0.18);
+  --accent: #f7a08c; --accent-ink: #f7a08c; --lane: #6f749c;
+  --c-t0: #555a83; --c-t1: #5c618b; --c-t2: #656a95; --c-l: #474b72; --c-d: #30335a; --c-w: #e8d9a8; --c-k: #4a5578; --c-n: #686d96; --c-beam: 0.16;
+  --road: #2b2e4d; --wall: #555a83; --wall-2: #474b72; --glass: #363a60; --lit: #e8d9a8;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -142,19 +158,33 @@
 .lift { transition: transform 160ms var(--ease-feedback); }
 .lift:hover { transform: translateY(-2px); }
 
-/* Ciudad de fondo: imagen + capa con los mensajes que viajan. */
+/* Ciudad de fondo: primero una imagen quieta y, encima, la misma en línea con carros (CityLive). */
 .city { position: absolute; inset: 0; z-index: -1; overflow: clip; }
-.city img, .city svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.city-moves { pointer-events: none; }
-.city-wide { display: none; }
-@media (max-width: 899px) { .city img { object-position: bottom; } }
+.city img, .city > svg, .city-live, .city-live svg, .city-still { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.city-still { background: var(--tall-night) center / cover; }
+[data-sky="day"] .city-still { background-image: var(--tall-day); }
+@media (max-width: 899px) { .city img { object-position: bottom; } .city-still { background-position: bottom; } }
+@media (min-width: 1200px) { .city-still { background-image: var(--wide-night); } [data-sky="day"] .city-still { background-image: var(--wide-day); } }
+.city:has(.city-live svg) .city-still { display: none; }
+.city-talk { pointer-events: none; }
 /* Entre tableta y computadora el negocio quedaría detrás del texto: solo se ve la ciudad. */
+.city-wide { display: none; }
 @media (min-width: 900px) { .city-tall { display: none; } }
 @media (min-width: 1200px) { .city-wide { display: block; } }
-.city-lights .cb path { transition: fill 1800ms var(--ease-feedback); }
-.city-lights .cb:not(.me):hover .t { fill: #8f8fa6; transition-duration: 60ms; }
-.c-bit { fill: none; stroke: var(--fg); stroke-width: 9; stroke-dashoffset: calc(var(--len) * -1px); }
+.city-live :is(.t, .l, .d, .w, .k) { transition: fill 1800ms var(--ease-feedback); }
+.city-live .cb:not(.me):hover .t { fill: #8f8fa6; transition-duration: 60ms; }
+[data-sky="day"] .city-live .cb:not(.me):hover .t { fill: #f3c3b4; }
+.sky, .sky .bg-bg { transition: background-color 1200ms var(--ease-feedback); }
 .c-ping { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0; transform: translate(var(--x), var(--y)); }
+.cta { background: var(--cta, #f08a74) !important; color: var(--cta-fg, #1c1e35) !important; }
+.only-xmas { display: none; }
+[data-season="navidad"] .only-xmas, [data-season="finde"] .only-xmas { display: block; }
+.ask-bubble { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
+.ask-bubble path { fill: var(--card); }
+.ask-bubble text { fill: var(--card-fg); font: 700 20px var(--font-display); }
+.ask-bubble.found path { fill: var(--accent); }
+.ask-bubble.found text { fill: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .city-talk g:nth-of-type(2) > .ask-bubble { opacity: 1; } }
 .c-tag path { fill: var(--fg); stroke: var(--fg); stroke-width: 2; }
 .c-tag text { fill: var(--bg); font: 700 21px var(--font-display); }
 
@@ -196,6 +226,88 @@
 .gallery-card > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
 .gallery-card:focus-visible { outline-offset: -8px; }
 
+/* ── Clima y fiestas: cuadros que caen, como los del logo. ── */
+.fall, .rain, .fireworks, .garland { display: none; position: absolute; pointer-events: none; }
+.fall { inset: calc(var(--tile) * -1) 0 0; background-size: var(--tile) var(--tile); }
+.fall-far { --tile: 180px; --fd: 16s; opacity: 0.55; } .fall-mid { --tile: 260px; --fd: 13s; opacity: 0.8; } .fall-near { --tile: 330px; --fd: 11s; opacity: 0.85; }
+:is([data-season="navidad"], [data-season="finde"]) .fall { display: block; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23c3c7e8'%3E%3Cpath d='M8 12h1.6v1.6H8zM34 44h2v2h-2zM61 8h1.4v1.4H61zM78 62h2v2h-2zM22 82h1.6v1.6H22zM92 28h1.5v1.5H92zM50 71h1.3v1.3H50z'/%3E%3C/svg%3E"); }
+[data-sky="day"]:is([data-season="navidad"], [data-season="finde"]) .fall { filter: drop-shadow(0 0 1px #7d80ab); }
+[data-season="carnaval"] .fall { display: block; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23f08a74' d='M8 12h3v2H8zM78 62h2v3h-2z'/%3E%3Cpath fill='%23f2c05a' d='M34 44h2v3h-2zM92 28h3v2h-3z'/%3E%3Cpath fill='%238f93c4' d='M61 8h3v2h-3zM22 82h2v3h-2z'/%3E%3Cpath fill='%237fa8b8' d='M50 71h2v3h-2z'/%3E%3C/svg%3E"); }
+[data-season="amor"] .fall { display: block; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23f08a74'%3E%3Cpath id='h' d='M10 10h2v1h1v-1h2v2h-1v1h-1v1h-1v-1h-1v-1h-1z'/%3E%3Cpath d='M60 44h2v1h1v-1h2v2h-1v1h-1v1h-1v-1h-1v-1h-1zM28 78h2v1h1v-1h2v2h-1v1h-1v1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E"); }
+[data-rain] .rain { display: block; inset: -240px 0 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 240' stroke='%23d9e2f2' stroke-width='1.6'%3E%3Cpath d='M20 10l-5 26M70 40l-5 26M104 96l-5 26M42 120l-5 26M86 170l-5 26M14 196l-5 26M58 214l-4 20'/%3E%3C/svg%3E"); background-size: 120px 240px; opacity: 0.55; }
+[data-rain] .rain-far { background-size: 80px 160px; opacity: 0.3; }
+/* En Navidad y fin de año gana la nieve, aunque esté lloviendo. */
+:is([data-season="navidad"], [data-season="finde"]) .rain { display: none !important; }
+
+.garland { inset: 0 0 auto; height: 46px; z-index: 1; }
+[data-season]:not([data-season="amor"]) .garland { display: block; }
+.garland i { --bulb: #f08a74; position: absolute; width: 9px; height: 12px; background: var(--bulb); clip-path: polygon(3px 0, 100% 0, 100% 9px, 6px 100%, 0 100%, 0 3px); }
+.garland i:nth-child(4n + 2) { --bulb: #fff3c9; } .garland i:nth-child(4n + 3) { --bulb: #6fb08f; } .garland i:nth-child(4n) { --bulb: #9fc3e8; }
+:is([data-season="carnaval"], [data-season="fiesta"], [data-season="patria"]) .garland i { width: 26px; height: 24px; margin-left: -13px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+[data-season="patria"] .garland i { --bulb: #f2c93d; } [data-season="patria"] .garland i:nth-child(3n + 2) { --bulb: #2c5fb3; } [data-season="patria"] .garland i:nth-child(3n) { --bulb: #d13b3b; }
+
+[data-season="finde"] .fireworks { display: block; inset: 0; }
+.fireworks span { position: absolute; }
+.fireworks i { position: absolute; width: 7px; height: 7px; background: #f08a74; opacity: 0; }
+.fireworks span:nth-child(2n) i { background: #f2c05a; } .fireworks span:nth-child(3n) i { background: #9fc3e8; }
+[data-season] #inicio { padding-top: 142px; }
+.greeting { position: absolute; left: 50%; top: 86px; translate: -50% 0; white-space: nowrap; padding: 8px 18px; background: var(--accent); color: var(--bg); font-size: 1.125rem; font-weight: 800; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+[data-sky="day"] .greeting { background: #a63d2a; }
+.logo-hat { position: absolute; left: 1px; top: -5px; width: 34px; height: auto; }
+@media (min-width: 640px) { .logo-hat { left: 2px; top: -6px; width: 38px; } }
+
+/* Techos nevados: azulados de noche y blancos de día, para que el texto se siga leyendo. */
+[data-season="navidad"][data-sky="night"] .sky { --c-t1: #4f5480; --c-t2: #7378a6; }
+[data-season="navidad"][data-sky="day"] .sky { --c-t0: #fff; --c-t1: #fff; --c-t2: #fff; }
+
+/* Barra del cielo y conversación. */
+.sky-bar { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 10px; min-height: 44px; padding: 8px 18px; background: var(--bg); color: var(--fg); font-size: 15px; cursor: pointer; pointer-events: auto; }
+.sky-icon { width: 14px; height: 14px; background: #f2c05a; }
+[data-sky="night"] .sky-icon { background: var(--fg); clip-path: polygon(0 0, 50% 0, 50% 50%, 100% 50%, 100% 100%, 0 100%); }
+[data-rain] .sky-icon { background: #9fc3e8; clip-path: polygon(50% 0, 100% 60%, 100% 100%, 0 100%, 0 60%); }
+.find { margin: auto; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; background: none; text-align: left; overflow: visible; }
+.find::backdrop { background: rgb(16 18 35 / 0.72); }
+.find-in { position: relative; max-height: calc(100dvh - 60px); overflow-y: auto; padding: clamp(22px, 5vw, 34px); clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+.find::after { content: ""; position: absolute; left: 48px; top: 100%; width: 20px; height: 20px; background: linear-gradient(var(--card), var(--card)) 0 0 / 20px 10px no-repeat, linear-gradient(var(--card), var(--card)) 0 100% / 10px 10px no-repeat; }
+
+/* Pantalla de carga. */
+.loader { position: fixed; inset: 0; z-index: 1000; display: none; place-items: center; background: #1c1e35; color: #eeebda; overflow: clip; }
+[data-carga] .loader { display: grid; }
+[data-carga="off"] .loader { clip-path: polygon(100% 0, 100% 0, 100% 0, 100% 0, 100% 0); transition: clip-path 650ms var(--ease-disclosure); }
+[data-carga="on"] .loader { clip-path: polygon(-60% 0, 100% 0, 100% 100%, 0 160%, -60% 160%); }
+[data-carga="on"] body { overflow: hidden; }
+.loader-in { position: relative; display: grid; justify-items: center; gap: 34px; }
+.loader-hat { position: absolute; left: -14px; top: -34px; z-index: 1; rotate: -14deg; width: 74px; max-width: none; }
+.loader-road { position: relative; width: 220px; height: 4px; background: repeating-linear-gradient(90deg, #454a78 0 14px, transparent 14px 28px); }
+.loader-road i { position: absolute; left: 0; bottom: 6px; width: 26px; height: 13px; background: #f08a74; clip-path: polygon(0 5px, 6px 5px, 9px 0, 19px 0, 22px 5px, 100% 6px, 100% 100%, 0 100%); }
+.loader-ball { display: none; position: fixed; right: clamp(16px, 9vw, 130px); top: -10px; width: clamp(110px, 17vw, 220px); aspect-ratio: 800 / 940; background: url("/galeria/ornamento-3d.webp") center / contain no-repeat; transform-origin: 50% 0; }
+[data-season="navidad"] .loader-ball { display: block; }
+
+/* Pie a nivel de calle. */
+.sky, footer { --road: #101223; --wall: #2d3053; --wall-2: #222540; --glass: #1c1e35; --lit: #f2d58a; }
+.block-row { position: relative; background: var(--bg); padding-top: clamp(40px, 6vw, 80px); }
+.shops { display: flex; align-items: flex-end; gap: clamp(6px, 0.8vw, 12px); padding-inline: var(--spacing-section-x); }
+.shop { flex: 1 1 0; min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; height: calc(var(--h) * 0.86); background: var(--wall); clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%, 0 16px); transition: background-color 240ms; }
+.shop:nth-child(2n) { background: var(--wall-2); }
+.shop-win { display: grid; align-content: start; gap: 12px; padding: 24px 18px 0; overflow: clip; }
+.shop-win i { height: 16px; background: var(--glass); }
+.shop-win i.on { background: var(--lit); }
+.shop-sign { display: block; margin: 14px 10px 0; padding: 10px 6px; background: var(--fg); color: var(--bg); font-size: clamp(1rem, 1.35vw, 1.25rem); font-weight: 800; line-height: 1.1; text-align: center; letter-spacing: -0.015em; }
+.shop-front { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 10px; height: 74px; padding-inline: 14px; }
+.shop-front i { flex: 1.7; height: 46px; background: var(--lit); } .shop-front b { flex: 1; height: 56px; background: var(--glass); }
+.shop-front.has-awning::before { content: ""; position: absolute; inset: 0 10px auto; height: 16px; background: repeating-linear-gradient(90deg, var(--accent) 0 14px, var(--fg) 14px 28px); clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%); }
+.shop:is(:hover, :focus-visible) .shop-sign { background: var(--accent); }
+.shop:is(:hover, :focus-visible) .shop-win i { background: var(--lit); }
+.shop:focus-visible { outline-offset: -6px; }
+@media (max-width: 899px) { .shops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; row-gap: 0; } .shop { height: 210px; } .shop:nth-child(3n + 2) { height: 246px; } .shop:nth-child(-n + 3) { margin-bottom: 26px; } .shop-win { gap: 9px; padding: 20px 12px 0; } .shop-win i { height: 12px; } .shop-sign { margin-inline: 6px; padding: 9px 2px; font-size: clamp(0.8125rem, 3.6vw, 1.0625rem); } .shop-front { height: 58px; padding-inline: 9px; gap: 6px; } .shop-front i { height: 34px; } .shop-front b { height: 42px; } }
+.road { position: relative; height: 104px; background: var(--road); border-top: 12px solid var(--c-n, #454a78); overflow: clip; }
+.road::after { content: ""; position: absolute; inset: 46px 0 auto; height: 4px; background: repeating-linear-gradient(90deg, #c9c5b2 0 34px, transparent 34px 74px); opacity: 0.55; }
+.side-car { position: absolute; left: 0; bottom: 2px; z-index: 1; width: 78px; height: auto; transform: translateX(20vw); }
+.side-car.bus { width: 106px; } .side-car:nth-child(2) { transform: translateX(62vw); } .side-car:nth-child(3) { transform: translateX(40vw); }
+.side-car.back { bottom: 50px; z-index: 0; width: 64px; transform: translateX(74vw) scaleX(-1); } .side-car.back:nth-child(5) { transform: translateX(30vw) scaleX(-1); }
+.asphalt { background: var(--road); color: #eeebda; padding: 26px var(--spacing-section-x) 0; overflow: clip; --manabit-bit: #f08a74; }
+.painted { display: block; width: 100%; height: auto; margin-top: 40px; color: rgb(238 235 218 / 0.16); transform: perspective(900px) rotateX(34deg) scale(1.08); transform-origin: 50% 100%; }
+
 .trade-art { width: min(100%, 480px); height: auto; }
 
 /* Rubros: dos manzanas y la calle que las separa. */
@@ -234,7 +346,6 @@
 .ask > summary::-webkit-details-marker { display: none; }
 .ask > summary::after { content: ""; flex: none; width: 20px; height: 20px; background: linear-gradient(currentColor, currentColor) center / 100% 4px no-repeat, linear-gradient(currentColor, currentColor) center / 4px 100% no-repeat; }
 .ask[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 100% 4px no-repeat; }
-.wordmark { translate: 0 18%; }
 
 .floating { position: fixed; right: 16px; bottom: 16px; z-index: 40; transition: transform 320ms var(--ease-disclosure), visibility 320ms; }
 .floating[data-show="false"] { transform: translateY(150%); visibility: hidden; }
@@ -249,7 +360,24 @@
   .line > span { animation: rise 900ms var(--ease-disclosure) both; animation-delay: calc(var(--i) * 80ms); }
   .settle { animation: settle 900ms var(--ease-disclosure) calc(var(--d, 0) * 1ms) both; }
   .sentence { animation: swap 420ms var(--ease-disclosure); }
-  .c-bit { animation: travel 7.5s linear calc(var(--i) * 1.5s + 1s) infinite both; }
+  .city-live .car { animation: drive var(--d) linear var(--w) infinite; }
+  .ask-bubble { animation: ask var(--cycle) var(--ease-disclosure) var(--at) infinite both; }
+  .fall { animation: fall var(--fd) linear infinite; will-change: transform; }
+  .rain { animation: pour 0.75s linear infinite; }
+  .rain-far { animation-duration: 1s; animation-name: pour-far; }
+  .garland i { animation: twinkle 2.4s steps(2, jump-none) var(--w) infinite; }
+  .fireworks i { animation: burst 4.2s var(--ease-disclosure) var(--w) infinite; }
+  .side-car { animation: ride var(--d) linear var(--w) infinite; }
+  .side-car.back { animation-name: ride-back; }
+  .mnb-body { animation: mnb-sweep 1.6s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+  .mnb-bit { transform-box: fill-box; transform-origin: center; animation: mnb-pulse 1.6s linear infinite; }
+  .loader-road i { animation: load-drive 1.5s var(--ease-interactive) both; }
+  .loader-ball { animation: sway 3s ease-in-out infinite; }
+  .find[open] { animation: pop 320ms var(--ease-disclosure); }
+  .scene[data-still] :is(.car, .fall, .rain, .garland i, .fireworks i, .ask-bubble, .c-ping) { animation-play-state: paused; }
+  [data-lite] .car:nth-of-type(2n), [data-lite] :is(.fall-far, .fall-mid, .rain-far) { display: none !important; }
+  [data-lite] .garland i { animation: none; }
+  [data-lite="2"] .car { animation: none; }
   .c-ping { animation: ping 1.5s var(--ease-disclosure) 2.4s infinite; }
   .trade .art-sash, .trade .art-slot { transition: transform 700ms var(--ease-disclosure); }
   .trade:is(:hover, :focus-visible) .art-sash { transform: translateX(150px); }
@@ -257,7 +385,6 @@
   .work-card a:hover .work-media { scale: 1.03; }
   @supports (animation-timeline: view()) {
     .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-    .wordmark { animation: wordmark linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     @media (hover: none) { .trade .art-sash { animation: slide linear both; animation-timeline: view(); animation-range: cover 25% cover 55%; } }
   }
 }
@@ -301,9 +428,21 @@
 @keyframes rise { from { transform: translateY(108%) rotate(2deg); } }
 @keyframes settle { from { opacity: 0; transform: translateY(32px); } }
 @keyframes swap { from { opacity: 0; transform: translateY(8px); } }
-@keyframes travel { from { stroke-dashoffset: 11px; } 60%, 100% { stroke-dashoffset: calc(var(--len) * -1px); } }
 @keyframes ping { from { opacity: 1; transform: translate(var(--x), var(--y)) scale(0.6); } to { opacity: 0; transform: translate(var(--x), var(--y)) scale(4.5); } }
 @keyframes reveal { from { opacity: 0; transform: translateY(24px); } }
-@keyframes wordmark { from { translate: 0 70%; } }
 @keyframes slide { to { transform: translateX(150px); } }
 @keyframes pulse { 0%, 60%, 100% { transform: none; } 72% { transform: scale(1.14); } }
+@keyframes drive { from { transform: translate(var(--ax), var(--ay)); opacity: 0; } 5%, 95% { opacity: 1; } to { transform: translate(var(--bx), var(--by)); opacity: 0; } }
+@keyframes ask { 0% { opacity: 0; transform: scale(0.7) translateY(10px); } 2.5%, 17% { opacity: 1; transform: none; } 20%, 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes fall { to { transform: translateY(var(--tile)); } }
+@keyframes pour { to { transform: translate(-46px, 240px); } }
+@keyframes pour-far { to { transform: translate(-31px, 160px); } }
+@keyframes twinkle { 50% { opacity: 0.35; } }
+@keyframes burst { 0%, 6% { opacity: 0; transform: rotate(var(--a)) translateY(0); } 10% { opacity: 1; } 34% { opacity: 1; transform: rotate(var(--a)) translateY(-110px); } 48%, 100% { opacity: 0; transform: rotate(var(--a)) translateY(-128px); } }
+@keyframes ride { from { transform: translateX(-120px); } to { transform: translateX(calc(100vw + 20px)); } }
+@keyframes ride-back { from { transform: translateX(calc(100vw + 20px)) scaleX(-1); } to { transform: translateX(-120px) scaleX(-1); } }
+@keyframes mnb-sweep { 0% { clip-path: inset(0 100% 0 0); } 42%, 62% { clip-path: inset(0); } 90%, 100% { clip-path: inset(0 0 0 100%); } }
+@keyframes mnb-pulse { 0%, 42%, 60%, 100% { transform: scale(1); } 50% { transform: scale(1.45); } }
+@keyframes load-drive { from { transform: translateX(-10px); } to { transform: translateX(204px); } }
+@keyframes sway { 0%, 100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+@keyframes pop { from { opacity: 0; transform: translateY(18px) scale(0.96); } }
