@@ -1,42 +1,35 @@
-/**
- * Datos públicos del negocio. WhatsApp en formato internacional sin "+".
- * Las redes sin URL no se muestran.
- */
+/** Datos públicos del negocio. WhatsApp en formato internacional sin "+". */
 export const site = {
   name: "Manabit Sistemas",
-  shortName: "Manabit",
-  descriptor: "Sistemas",
-  tagline: "Tu área de sistemas, en Manabí.",
+  tagline: "Páginas web que piden los datos por ti.",
   zone: "Portoviejo y Manta",
-  url: "https://manabitsistemas.vercel.app",
+  /** Al comprar el dominio basta con definir NEXT_PUBLIC_SITE_URL y volver a desplegar. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://manabitsistemas.vercel.app",
   founder: "David Cevallos",
-  /** Cómo se presenta en la web: video del home, sección del estudio y clases. */
   founderTitle: "Ing. David Cevallos",
   portfolio: "https://davidcevallos.me",
   whatsappNumber: "593979107716",
-  /** Cómo se lee el número en pantalla. */
-  whatsappDisplay: "+593 97 910 7716",
+  whatsappDisplay: "097\u00a0910\u00a07716",
   email: "jimdav1506ceva@gmail.com",
   social: {
-    instagram: "",
-    tiktok: "",
+    facebook: "https://www.facebook.com/manabitsistemas/",
     linkedin: "https://www.linkedin.com/in/jimmy-david-cevallos-zambrano-859876191/",
   },
 } as const;
 
-/** Enlace a WhatsApp con mensaje prellenado. Sin número configurado abre el selector de chat. */
+/** Enlace a WhatsApp con mensaje listo. Nunca envía nada solo. */
 export function waLink(text: string): string {
-  const base = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}` : "https://wa.me/";
-  return `${base}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
-/** Consulta general: header, botón flotante y cierre. */
-export const CTA_WHATSAPP = waLink("Hola, vi la web de Manabit Sistemas y quiero hacer una consulta.");
+export const WA_GENERAL = waLink("Hola David, vi la web de Manabit y quiero hacerte una consulta.");
+export const WA_WEB = waLink("Hola David, quiero la página que pide los datos ($240). Mi negocio es: ");
 
-/** Ruta de la lista de precios. */
 export const SERVICES_PATH = "/servicios";
-export const GALLERY_PATH = "/galeria";
-
-/** Página de las clases de IA. Su ancla de reseñas es el link que se comparte al terminar cada clase. */
+export const WORKSHOP_PATH = "/paginas-web-aluminio-y-vidrio";
+export const CLINIC_PATH = "/paginas-web-consultorios-y-estetica";
 export const CLASSES_PATH = "/clases";
+export const GALLERY_PATH = "/galeria";
+export const PRIVACY_PATH = "/privacidad";
+/** Ancla que se comparte al terminar cada clase. */
 export const REVIEWS_ANCHOR = "resenas";

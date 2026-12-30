@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "lenis/dist/lenis.css";
 
 /* ── Temas de marca ──────────────────────────────────────────────
    noche (por defecto): fondo #1C1E35, texto vainilla, coral claro.
@@ -9,12 +8,14 @@
   --bg: #1c1e35;
   --fg: #eeebda;
   --muted: #b7b5ad;
+  --soft: #d9d6c8;
   --surface: #282b4a;
   --line: rgb(238 235 218 / 0.14);
   --card: #eeebda;
   --card-fg: #282b4a;
   --card-muted: #5d6079;
   --card-accent: #d4573f;
+  --card-chip: #dad6c1;
   --accent: #f08a74;
   --accent-ink: #f08a74;
   --spot: rgb(240 138 116 / 0.07);
@@ -25,12 +26,14 @@
   --bg: #eeebda;
   --fg: #282b4a;
   --muted: #55587a;
+  --soft: #55587a;
   --surface: #e3dfc9;
   --line: rgb(40 43 74 / 0.14);
   --card: #282b4a;
   --card-fg: #eeebda;
   --card-muted: #b9b7b8;
   --card-accent: #f08a74;
+  --card-chip: #3a3e66;
   --accent: #d4573f;
   --accent-ink: #a63d2a;
   --spot: rgb(212 87 63 / 0.06);
@@ -41,12 +44,14 @@
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
+  --color-soft: var(--soft);
   --color-surface: var(--surface);
   --color-line: var(--line);
   --color-card: var(--card);
   --color-card-fg: var(--card-fg);
   --color-card-muted: var(--card-muted);
   --color-card-accent: var(--card-accent);
+  --color-card-chip: var(--card-chip);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
@@ -58,17 +63,8 @@
   --ease-interactive: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-disclosure: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-reveal: cubic-bezier(0.32, 0.04, 0.18, 1);
-  --spacing-section-x: clamp(1.25rem, 4vw, 3.75rem);
-  --spacing-section-y: clamp(4.5rem, 10vw, 9rem);
-  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
-  --animate-blink: blink 1.1s steps(1, end) infinite;
-
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
+  --spacing-section-x: clamp(1.25rem, 5vw, 5rem);
+  --spacing-section-y: clamp(3.5rem, 7vw, 6.5rem);
 }
 
 /* Placa con esquinas cortadas: el mismo chaflán del emblema. */
@@ -109,9 +105,12 @@
   }
   body {
     font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.55;
     min-height: 100svh;
+    overflow-x: clip;
   }
-  [id] { scroll-margin-top: 100px; }
+  [id] { scroll-margin-top: 24px; }
   ::selection {
     background: var(--accent);
     color: var(--bg);
@@ -126,85 +125,8 @@
   }
 }
 
-/* El loader solo se activa desde el script inicial: sin JS la web se lee igual. */
-.page-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  padding: 24px;
-  background: var(--bg);
-  color: var(--fg);
-  --manabit-bit: var(--accent);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 280ms ease, visibility 280ms;
-}
-.page-loader p { text-align: center; font-size: 16px; }
-.booting .page-loader { opacity: 1; visibility: visible; pointer-events: auto; }
-.booting body { overflow: hidden; }
-.boot-fallback main [style], .boot-fallback header[style] { opacity: 1 !important; transform: none !important; }
-.brand-film { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg); }
-.brand-film-fallback { position: absolute; inset: 0; display: grid; place-items: center; }
-.work-filters button { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; min-height: 48px; background: var(--surface); font-size: 16px; cursor: pointer; transition: background 160ms, color 160ms; }
-.work-filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-.work-filters button:hover { background: var(--fg); color: var(--bg); }
-.work-filters button span { font-variant-numeric: tabular-nums; opacity: 0.7; }
 .skip-link { position: fixed; top: 12px; left: 12px; z-index: 1100; padding: 14px 20px; background: var(--fg); color: var(--bg); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
-@media (max-width: 639px) {
-  .work-filters { width: 100%; }
-  .work-filters button { flex: 1; justify-content: center; padding: 12px 10px; font-size: 14px; }
-}
-
-/* Slider de la calculadora */
-.range {
-  appearance: none;
-  width: 100%;
-  height: 22px;
-  background: transparent;
-  cursor: pointer;
-}
-.range::-webkit-slider-runnable-track {
-  height: 4px;
-  background: linear-gradient(to right, var(--fg) var(--p, 50%), var(--line) var(--p, 50%));
-}
-.range::-moz-range-track {
-  height: 4px;
-  background: var(--line);
-}
-.range::-moz-range-progress {
-  height: 4px;
-  background: var(--fg);
-}
-.range::-webkit-slider-thumb {
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  margin-top: -7px;
-  background: var(--accent);
-  border: 0;
-}
-.range::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  background: var(--accent);
-  border: 0;
-  border-radius: 0;
-}
-
-/* Transición radial del tema (View Transitions) */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -214,27 +136,15 @@
   }
 }
 
-/* Hero: el mar de listones se apaga hacia el titular (izquierda) y hacia la siguiente sección. */
-.hero-slats {
-  -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.28), #000 62%), linear-gradient(to bottom, #000 72%, transparent);
-  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.28), #000 62%), linear-gradient(to bottom, #000 72%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+/* Movimiento: CSS puro, ligado al scroll. Sin soporte o con movimiento reducido, todo se ve completo. */
+.lift { transition: transform 160ms var(--ease-feedback); }
+.lift:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .expand { animation: expand linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+  }
 }
-@media (max-width: 639px) {
-  /* En móvil el texto ocupa todo el ancho: el fondo baja de intensidad. */
-  .hero-slats { opacity: 0.7; }
-}
-
-/* Trabajos: carrusel circular (React Bits · CircularCarousel) con la voz tipográfica de la marca. */
-.work-carousel .circular-carousel:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
-.work-carousel .circular-carousel__inner { background: var(--bg); }
-.work-carousel .circular-carousel__caption { bottom: 14px; color: var(--fg); }
-.work-carousel .circular-carousel__title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
-.work-carousel .circular-carousel__subtitle { font-size: 0.95rem; font-weight: 400; letter-spacing: 0; color: var(--muted); opacity: 1; }
-/* El contador propio va bajo el carrusel: el del componente contaría las tarjetas repetidas. */
-.work-carousel .circular-carousel__count { display: none; }
-.work-description { animation: work-description 420ms var(--ease-disclosure) both; }
-@keyframes work-description {
-  from { opacity: 0; transform: translateY(6px); }
-}
+@keyframes reveal { from { opacity: 0; transform: translateY(24px); } }
+@keyframes expand { from { clip-path: inset(12% 14%); } to { clip-path: inset(0); } }

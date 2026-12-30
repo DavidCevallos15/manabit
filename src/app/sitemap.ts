@@ -1,12 +1,9 @@
 import type { MetadataRoute } from "next";
-import { CLASSES_PATH, SERVICES_PATH, site } from "@/lib/site";
+import { absolute } from "@/lib/seo";
+import { CLASSES_PATH, CLINIC_PATH, GALLERY_PATH, PRIVACY_PATH, SERVICES_PATH, WORKSHOP_PATH } from "@/lib/site";
 
 export const dynamic = "force-static";
+const PATHS = ["/", SERVICES_PATH, WORKSHOP_PATH, CLINIC_PATH, CLASSES_PATH, GALLERY_PATH, "/anio-viejo", PRIVACY_PATH];
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: site.url, changeFrequency: "monthly", priority: 1 },
-    { url: `${site.url}${SERVICES_PATH}`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${site.url}${CLASSES_PATH}`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${site.url}/anio-viejo`, changeFrequency: "yearly", priority: 0.6 },
-  ];
+  return PATHS.map((path) => ({ url: absolute(path) }));
 }
