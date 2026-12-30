@@ -24,7 +24,7 @@ Web de Manabit Sistemas, la marca de [David Cevallos](https://davidcevallos.me) 
 
 Aparte, `/anio-viejo` es una herramienta gratuita e independiente (`public/anio-viejo/index.html`, sin React): arma el prompt para crear un monigote de año viejo en Gemini. Sus redes se editan en la constante `REDES` del mismo archivo.
 
-La sección Trabajos y el pie enlazan a `/galeria`. Agrega cada web en `public/galeria/catalogo.js` del repositorio `propuestas-manabit-enero` y publica la galería original. Manabit consulta su [catálogo público](https://manabit-propuestas.pages.dev/galeria/catalogo.json) al abrir la página, al volver a la pestaña y cada minuto mientras está visible. Las demos y sus portadas conservan sus direcciones originales. El modo Navidad se activa en diciembre y hasta el 6 de enero, y el interruptor recuerda la elección del visitante.
+El menú, la sección Trabajos y el pie enlazan a `/galeria`. Agrega cada web en `public/galeria/catalogo.js` del repositorio `propuestas-manabit-enero` y publica la galería original. Manabit consulta su [catálogo público](https://manabit-propuestas.pages.dev/galeria/catalogo.json) al abrir la página, al volver a la pestaña y cada minuto mientras está visible. Las demos y sus portadas conservan sus direcciones originales. El modo Navidad se activa en diciembre y hasta el 6 de enero, y el interruptor recuerda la elección del visitante.
 
 ## Stack
 
@@ -48,7 +48,7 @@ python -m http.server 4173 --directory out           # solo /, /galeria y /anio-
 - `src/content/demos.ts`: preguntas y opciones de los ejemplos interactivos.
 - `src/content/faq.ts` y `classes.ts`: preguntas frecuentes y clases.
 - `src/lib/site.ts`: teléfono, correo, redes y rutas.
-- `public/media/work/`: por cada trabajo, un video corto (`.mp4`, 1024 px, menos de 800 KB) y su primer cuadro (`.webp`). La lista está en `src/sections/home/Work.tsx`; si cambia la cantidad, ajusta el `5` y el `4` de `--travel` en `globals.css`.
+- `public/media/work/`: por cada trabajo, un video corto (`.mp4`, 1024 px, menos de 800 KB) y su primer cuadro (`.webp`). La lista está en `src/sections/home/Work.tsx`; si cambia la cantidad, ajusta el `6` y el `5` de `--travel` (cuentan la tarjeta de la galería) en `globals.css`.
 - `src/sections/home/Order.tsx`: mensajes de la escena que se ordena al bajar.
 - `public/opengraph-image.png`: imagen al compartir (1200 × 630). Rehacerla si cambia el precio.
 

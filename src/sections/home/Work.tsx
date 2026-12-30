@@ -35,7 +35,7 @@ export function Work() {
       <div className="work-stage">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3 px-section-x">
           <h2 id="trabajos-titulo" className="text-[clamp(2.125rem,3.8vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">Trabajos que puedes abrir y tocar</h2>
-          <a href={GALLERY_PATH} className="inline-flex min-h-11 items-center font-bold underline underline-offset-[5px]">Ver toda la galería</a>
+          <a href={GALLERY_PATH} className="cut-sm lift inline-flex min-h-11 items-center bg-surface px-5 py-3 font-bold leading-tight">Ver toda la galería</a>
         </div>
         <div ref={track} onFocus={onFocus} className="work-track">
           {WORK.map((w) => (
@@ -54,6 +54,14 @@ export function Work() {
               </a>
             </article>
           ))}
+          <article className="work-card">
+            <a href={GALLERY_PATH} data-theme="paper" className="gallery-card cut-lg group">
+              <img src="/ciudad/band-paper.svg" alt="" loading="lazy" />
+              <span className="text-balance text-[clamp(1.875rem,3.6vw,3.5rem)] font-extrabold leading-[1] tracking-[-0.035em]">Todas mis webs están en la galería</span>
+              <span className="hidden max-w-[26em] text-balance text-lg text-soft sm:block">Propuestas para negocios de Manabí, menús para mesas y plantillas por rubro.</span>
+              <span className="cut-sm bg-fg px-6 py-3.5 text-lg font-bold leading-tight text-bg">Abrir la galería</span>
+            </a>
+          </article>
         </div>
         <div aria-hidden className="avenue" />
         <p className="px-section-x text-[15px] text-muted">Las demostraciones son marcas inventadas: muestran hasta dónde puede llegar la tuya.</p>

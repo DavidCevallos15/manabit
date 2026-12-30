@@ -1,13 +1,13 @@
 import { ManabitLogo } from "@/components/brand/ManabitLogo";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
-import { CLASSES_PATH, CLINIC_PATH, SERVICES_PATH, WA_GENERAL, WORKSHOP_PATH } from "@/lib/site";
+import { CLASSES_PATH, CLINIC_PATH, GALLERY_PATH, SERVICES_PATH, WA_GENERAL, WORKSHOP_PATH } from "@/lib/site";
 
 const NAV = [
   { href: SERVICES_PATH, label: "Precios" },
   { href: WORKSHOP_PATH, label: "Talleres" },
   { href: CLINIC_PATH, label: "Consultorios" },
-  { href: "/#trabajos", label: "Trabajos" },
+  { href: GALLERY_PATH, label: "Galería" },
   { href: CLASSES_PATH, label: "Clases de IA" },
 ] as const;
 

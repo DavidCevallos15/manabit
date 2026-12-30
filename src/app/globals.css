@@ -186,10 +186,15 @@
 
 /* Escena 2: trabajos en fila. */
 .work { --gap: clamp(20px, 2.6vw, 40px); --card-w: 84vw; }
-.work-stage { display: grid; gap: clamp(24px, 3.4svh, 36px); padding-block: var(--spacing-section-y); }
+.work-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3.4svh, 36px); padding-block: var(--spacing-section-y); }
 .work-track { display: flex; gap: var(--gap); padding-inline: var(--spacing-section-x); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--spacing-section-x); scrollbar-width: none; }
 .work-card { flex: 0 0 var(--card-w); scroll-snap-align: start; }
 .work-media { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: scale 700ms var(--ease-disclosure); }
+
+/* Última tarjeta de la fila: lleva a la galería completa. */
+.gallery-card { position: relative; isolation: isolate; display: grid; place-content: center; justify-items: center; gap: clamp(12px, 1.6vw, 24px); aspect-ratio: 16 / 10; padding: 20px clamp(20px, 8%, 96px); text-align: center; background: var(--bg); color: var(--fg); overflow: clip; }
+.gallery-card > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.gallery-card:focus-visible { outline-offset: -8px; }
 
 .trade-art { width: min(100%, 480px); height: auto; }
 
@@ -288,7 +293,7 @@
   .bubble { --spread: 1cqw; }
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 1024px) and (min-height: 600px) {
-  .work { --p: 0; --card-w: min(60vw, calc((100svh - 330px) * 1.6)); --travel: max(0px, 5 * var(--card-w) + 4 * var(--gap) + 2 * var(--spacing-section-x) - 100vw); height: calc(100svh + var(--travel)); }
+  .work { --p: 0; --card-w: min(60vw, calc((100svh - 330px) * 1.6)); --travel: max(0px, 6 * var(--card-w) + 5 * var(--gap) + 2 * var(--spacing-section-x) - 100vw); height: calc(100svh + var(--travel)); }
   .work-stage { position: sticky; top: 0; height: 100svh; align-content: center; padding-block: 0; overflow: clip; }
   .work-track { width: max-content; overflow: visible; transform: translate3d(calc(var(--p) * var(--travel) * -1), 0, 0); will-change: transform; }
 }
