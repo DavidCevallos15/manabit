@@ -1,19 +1,7 @@
-"use client";
-import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
-import { dur, ease } from "@/lib/motion";
+import type { HTMLAttributes } from "react";
+import { cn } from "@/lib/cn";
 
-type RevealProps = HTMLMotionProps<"div"> & { delay?: number; y?: number };
-
-/** Entrada al aparecer en pantalla (una sola vez). */
-export function Reveal({ delay = 0, y = 24, ...props }: RevealProps) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: dur.reveal, ease: ease.reveal, delay }}
-      {...props}
-    />
-  );
+/** Aparición suave al entrar en pantalla, solo con CSS (ver .reveal en globals.css). */
+export function Reveal({ className, delay: _delay, ...props }: HTMLAttributes<HTMLDivElement> & { delay?: number }) {
+  return <div className={cn("reveal", className)} {...props} />;
 }

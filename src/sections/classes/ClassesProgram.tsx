@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 /** Qué se aprende, qué incluye y cuánto cuesta según el tamaño del grupo. */
 export function ClassesProgram() {
   return (
-    <div className="mx-auto grid max-w-7xl gap-[var(--spacing-section-y)] px-[var(--spacing-section-x)] pb-[var(--spacing-section-y)] pt-12">
+    <div className="grid gap-[var(--spacing-section-y)] px-[var(--spacing-section-x)] pb-[var(--spacing-section-y)] pt-12">
       <section id="temario" aria-labelledby="temario-head">
         <Reveal className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-8">
           <div className="max-w-3xl">

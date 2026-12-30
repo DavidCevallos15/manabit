@@ -296,7 +296,7 @@ export function Reviews() {
     <section
       id={REVIEWS_ANCHOR}
       aria-labelledby="resenas-head"
-      className="mx-auto grid max-w-7xl gap-12 px-[var(--spacing-section-x)] pb-[var(--spacing-section-y)] lg:grid-cols-[1fr_1fr] lg:gap-16"
+      className="grid gap-12 px-[var(--spacing-section-x)] pb-[var(--spacing-section-y)] lg:grid-cols-[1fr_1fr] lg:gap-16"
     >
       <div>
         <Reveal>

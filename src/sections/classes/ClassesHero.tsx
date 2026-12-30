@@ -1,4 +1,3 @@
-import { Magnetic } from "@/components/motion/Magnetic";
 import { Button } from "@/components/ui/Button";
 import { PixelGrid } from "@/components/ui/PixelGrid";
 import { CLASS, CLASS_FROM, CLASS_TIERS, CTA_CLASS } from "@/content/classes";
@@ -13,7 +12,7 @@ export function ClassesHero() {
   return (
     <section
       id="inicio"
-      className="relative mx-auto grid max-w-7xl items-end gap-12 px-[var(--spacing-section-x)] pb-12 pt-36 lg:grid-cols-[1.25fr_0.75fr] lg:pt-44"
+      className="relative grid items-end gap-12 px-[var(--spacing-section-x)] pb-12 pt-10 lg:grid-cols-[1.25fr_0.75fr] lg:pt-16"
     >
       <div>
         <p className="eyebrow text-muted">
@@ -33,11 +32,9 @@ export function ClassesHero() {
           La dicta el {CLASS.teacher}
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-4">
-          <Magnetic strength={0.2} className="inline-block">
-            <Button href={CTA_CLASS} size="lg">
+                      <Button href={CTA_CLASS} size="lg">
               Apartar mi cupo <span aria-hidden>→</span>
             </Button>
-          </Magnetic>
           <Button href={`#${REVIEWS_ANCHOR}`} variant="ghost" size="lg">
             Dejar mi reseña
           </Button>
