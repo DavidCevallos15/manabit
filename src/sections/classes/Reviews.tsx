@@ -159,7 +159,7 @@ function ReviewForm() {
           }}
           className="mt-7 inline-flex min-h-11 items-center gap-3 font-bold hover:text-card-accent"
         >
-          Escribir otra <span aria-hidden>→</span>
+          Escribir otra
         </button>
       </div>
     );
@@ -171,8 +171,7 @@ function ReviewForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="cut-lg grid gap-7 bg-card p-7 text-card-fg md:p-9" aria-labelledby={`${id}-title`}>
       <div>
-        <p className="eyebrow text-card-muted">Tu reseña</p>
-        <p id={`${id}-title`} className="mt-3 text-3xl font-extrabold leading-[1.05] tracking-[-0.03em]">
+        <p id={`${id}-title`} className="text-3xl font-extrabold leading-[1.05] tracking-[-0.03em]">
           ¿Qué te pareció la clase?
         </p>
       </div>
@@ -271,7 +270,7 @@ function ReviewForm() {
           disabled={status === "sending"}
           className="cut-sm inline-flex items-center justify-center gap-3 bg-card-fg px-7 py-4 text-lg font-bold text-card motion-interactive transition-colors hover:bg-card-accent disabled:cursor-wait disabled:opacity-60"
         >
-          {status === "sending" ? "Enviando…" : "Enviar mi reseña"} <span aria-hidden>→</span>
+          {status === "sending" ? "Enviando…" : "Enviar mi reseña"}
         </button>
         {status === "error" && (
           <div role="alert">
@@ -296,13 +295,12 @@ export function Reviews() {
     <section
       id={REVIEWS_ANCHOR}
       aria-labelledby="resenas-head"
-      className="grid gap-12 px-[var(--spacing-section-x)] pb-[var(--spacing-section-y)] lg:grid-cols-[1fr_1fr] lg:gap-16"
+      className="grid gap-12 px-[var(--spacing-section-x)] py-section-y lg:grid-cols-[1fr_1fr] lg:gap-16"
     >
       <div>
         <Reveal>
-          <p className="eyebrow text-muted">03 · Reseñas</p>
-          <h2 id="resenas-head" className="mt-4 text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] md:text-5xl">
-            Lo que dicen quienes ya la tomaron.
+          <h2 id="resenas-head" className="text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] md:text-5xl">
+            Lo que dicen quienes ya la tomaron
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
             Si estuviste en la clase de {CLASS.name}, cuéntame cómo te fue. Me ayuda a mejorarla y a que otros se animen.
@@ -318,11 +316,10 @@ export function Reviews() {
           <ReviewForm />
         ) : (
           <div className="cut-lg bg-card p-7 text-card-fg md:p-9">
-            <p className="eyebrow text-card-muted">Tu reseña</p>
-            <p className="mt-3 text-3xl font-extrabold leading-[1.05] tracking-[-0.03em]">¿Qué te pareció la clase?</p>
+            <p className="text-3xl font-extrabold leading-[1.05] tracking-[-0.03em]">¿Qué te pareció la clase?</p>
             <p className="mt-4 text-lg leading-relaxed text-card-muted">Escríbeme tu comentario por WhatsApp y lo publico aquí con tu nombre.</p>
             <Button href={CTA_REVIEW_WHATSAPP} variant="card" size="lg" className="mt-7">
-              Enviar mi reseña <span aria-hidden>→</span>
+              Enviar mi reseña
             </Button>
           </div>
         )}

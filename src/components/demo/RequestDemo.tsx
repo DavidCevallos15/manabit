@@ -14,7 +14,8 @@ export function RequestDemo({ ids }: { ids: readonly DemoId[] }) {
   const answers = demo.steps.map((s, i) => s.options[picked[id][i] ?? 0] ?? "");
 
   return (
-    <div className="cut bg-card p-[clamp(22px,2.6vw,34px)] text-card-fg">
+    <div className="ticket cut-lg bg-card text-card-fg">
+      <div>
       {ids.length > 1 && (
         <div role="group" aria-label="Elige un ejemplo" className="mb-5 flex flex-wrap gap-2">
           {ids.map((k) => <Choice key={k} label={DEMOS[k].label} on={k === id} onPick={() => setId(k)} />)}
@@ -32,9 +33,10 @@ export function RequestDemo({ ids }: { ids: readonly DemoId[] }) {
           </div>
         </fieldset>
       ))}
-      <div className="mt-6 border-t-2 border-dashed border-card-fg/30 pt-5">
-        <p className="mb-2.5 font-mono text-[13px] font-bold text-card-muted">Así le llega al dueño</p>
-        <p aria-live="polite" className="bg-card-fg px-[18px] py-4 text-[17px] leading-[1.45] text-card">{demo.message(answers)}</p>
+      </div>
+      <div className="grid content-center">
+        <p className="mb-3 text-card-muted">Así le llega al dueño</p>
+        <p aria-live="polite" className="cut bg-card-fg p-[clamp(20px,2.4vw,32px)] text-[clamp(1.1875rem,1.8vw,1.5rem)] font-semibold leading-[1.45] text-card">{demo.message(answers)}</p>
       </div>
     </div>
   );

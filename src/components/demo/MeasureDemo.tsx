@@ -22,7 +22,7 @@ export function MeasureDemo({ wa }: { wa: string }) {
   const text = { textAnchor: "middle" as const, fill: "currentColor", className: "font-mono text-[15px] font-bold" };
 
   return (
-    <div className="mt-12 flex flex-wrap items-stretch gap-7">
+    <div className="flex flex-wrap items-stretch gap-7">
       <div className="cut min-w-0 flex-[1_1_520px] bg-card p-[clamp(22px,3vw,42px)] text-card-fg">
         <h2 className="text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.02em]">Arma tu pedido</h2>
         <p className="mt-1.5 text-card-muted">Así la pediría tu cliente. Mueve las medidas.</p>

@@ -18,7 +18,7 @@
   --card-chip: #dad6c1;
   --accent: #f08a74;
   --accent-ink: #f08a74;
-  --spot: rgb(240 138 116 / 0.07);
+  --lane: #454a78;
   color-scheme: dark;
 }
 
@@ -36,7 +36,7 @@
   --card-chip: #3a3e66;
   --accent: #d4573f;
   --accent-ink: #a63d2a;
-  --spot: rgb(212 87 63 / 0.06);
+  --lane: #b9b49c;
   color-scheme: light;
 }
 
@@ -142,16 +142,39 @@
 .lift { transition: transform 160ms var(--ease-feedback); }
 .lift:hover { transform: translateY(-2px); }
 
-/* Portada: placa de fondo que sangra por la derecha y titular que sube línea por línea. */
-.hero { position: relative; isolation: isolate; overflow: clip; }
-@media (min-width: 1024px) { .hero::before { content: ""; position: absolute; z-index: -1; inset: 9% 0 14% 66%; background: var(--surface); clip-path: polygon(72px 0, 100% 0, 100% 100%, 0 100%, 0 72px); } }
+/* Ciudad de fondo: imagen + capa con los mensajes que viajan. */
+.city { position: absolute; inset: 0; z-index: -1; overflow: clip; }
+.city img, .city svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.city-moves { pointer-events: none; }
+.city-wide { display: none; }
+@media (max-width: 899px) { .city img { object-position: bottom; } }
+/* Entre tableta y computadora el negocio quedaría detrás del texto: solo se ve la ciudad. */
+@media (min-width: 900px) { .city-tall { display: none; } }
+@media (min-width: 1200px) { .city-wide { display: block; } }
+.city-lights .cb path { transition: fill 1800ms var(--ease-feedback); }
+.city-lights .cb:not(.me):hover .t { fill: #8f8fa6; transition-duration: 60ms; }
+.c-bit { fill: none; stroke: var(--fg); stroke-width: 9; stroke-dashoffset: calc(var(--len) * -1px); }
+.c-ping { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0; transform: translate(var(--x), var(--y)); }
+.c-tag path { fill: var(--fg); stroke: var(--fg); stroke-width: 2; }
+.c-tag text { fill: var(--bg); font: 700 21px var(--font-display); }
+
+/* Portada y cabeceras centradas sobre la ciudad. El texto no tapa el puntero, salvo lo que se toca. */
+.scene { position: relative; isolation: isolate; overflow: clip; text-align: center; }
+.scene > .scene-in { position: relative; pointer-events: none; }
+.scene > .scene-in :is(h1, h2, p, a, button, select, .cut) { pointer-events: auto; }
+.tab { clip-path: polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px); }
+.blank { appearance: none; field-sizing: content; max-width: 100%; cursor: pointer; border: 0; border-radius: 0; padding: 0 1.05em 0 0; font: inherit; font-weight: 800; letter-spacing: inherit; color: inherit; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.72em) / 100% 2px no-repeat, linear-gradient(var(--card-accent), var(--card-accent)) right 0.2em top 50% / 0.42em 0.42em no-repeat; }
+.blank:hover { background-color: var(--card-chip); }
+.blank option { font-weight: 500; font-size: 16px; }
 .line { display: block; overflow: clip; overflow-clip-margin: 0.14em; }
 .line > span { display: inline-block; }
-.tilt { perspective: 1400px; }
+/* En celular el titular se reparte solo, sin líneas fijas. */
+@media (max-width: 899px) { .line, .line > span { display: inline; animation: none !important; } }
 
 /* Escena 1: nueve mensajes que terminan en un pedido. */
 .order { --p: 1; --t: clamp(0, (var(--p) - 0.14) / 0.5, 1); --g: calc(var(--t) * var(--t) * (3 - 2 * var(--t))); --row-h: clamp(62px, 9svh, 84px); }
-.order-stage { display: grid; gap: 40px; align-items: center; padding-block: var(--spacing-section-y); }
+.order-stage { position: relative; isolation: isolate; display: grid; gap: 40px; align-items: center; padding-block: var(--spacing-section-y); }
 .order-copy { display: grid; gap: 20px; }
 .order-copy > * { font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; font-size: clamp(2.125rem, 4.6vw, 4.5rem); text-wrap: balance; }
 .order-space { position: relative; min-height: 360px; container-type: size; perspective: 1100px; }
@@ -168,7 +191,44 @@
 .work-card { flex: 0 0 var(--card-w); scroll-snap-align: start; }
 .work-media { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: scale 700ms var(--ease-disclosure); }
 
-.trade-art { width: min(100%, 520px); height: auto; }
+.trade-art { width: min(100%, 480px); height: auto; }
+
+/* Rubros: dos manzanas y la calle que las separa. */
+.street { position: relative; display: grid; gap: clamp(40px, 5vw, 72px); padding: clamp(28px, 4vw, 56px) var(--spacing-section-x); }
+.street::before { content: ""; position: absolute; background: repeating-linear-gradient(90deg, var(--lane) 0 26px, transparent 26px 52px); height: 3px; inset: 50% 0 auto; }
+@media (min-width: 1024px) { .street { grid-template-columns: 1fr 1fr; } .street::before { width: 3px; height: auto; inset: 0 auto 0 calc(50% - 1.5px); background: repeating-linear-gradient(var(--lane) 0 26px, transparent 26px 52px); } }
+.trade { transition: background-color 240ms var(--ease-interactive); }
+.trade:hover { background: #33375f; }
+
+/* Avenida bajo los trabajos: la línea avanza con la fila. */
+.avenue { height: 3px; margin-top: clamp(4px, 1svh, 12px); background: repeating-linear-gradient(90deg, var(--lane) 0 40px, transparent 40px 80px); background-position-x: calc(var(--p, 0) * var(--travel, 0px) * -1); }
+
+/* Recorrido del encargo: cuatro paradas sobre la misma calle. */
+.stops { position: relative; display: grid; gap: 28px; }
+.stop { position: relative; padding-left: 40px; }
+.stop::before { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; background: var(--fg); clip-path: polygon(6px 0, 100% 0, 100% 14px, 14px 100%, 0 100%, 0 6px); }
+.stop:not(:last-child)::after { content: ""; position: absolute; left: 8.5px; top: 34px; bottom: -22px; width: 3px; background: repeating-linear-gradient(var(--lane) 0 10px, transparent 10px 20px); }
+.stop:last-child::before { background: var(--accent); }
+@media (min-width: 1000px) {
+  .stops { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .stop { padding: 48px 28px 0 0; }
+  .stop:not(:last-child)::after { left: 34px; right: 14px; top: 12.5px; bottom: auto; width: auto; height: 3px; background: repeating-linear-gradient(90deg, var(--lane) 0 14px, transparent 14px 28px); }
+}
+
+/* Talonario de precios: la perforación separa la página de los extras. */
+.ticket { display: grid; text-align: left; }
+.ticket > * { padding: clamp(26px, 3.4vw, 52px); }
+.ticket > * + * { border-top: 3px dashed color-mix(in srgb, var(--card-fg) 32%, transparent); }
+@media (min-width: 1000px) { .ticket { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } .ticket > * + * { border-top: 0; border-left: 3px dashed color-mix(in srgb, var(--card-fg) 32%, transparent); } }
+.bits { display: grid; gap: 10px; }
+.bits > li { position: relative; padding-left: 26px; }
+.bits > li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 10px; height: 10px; background: currentColor; }
+
+/* Preguntas: el cuadro del logo hace de más y menos. */
+.ask > summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none; }
+.ask > summary::-webkit-details-marker { display: none; }
+.ask > summary::after { content: ""; flex: none; width: 20px; height: 20px; background: linear-gradient(currentColor, currentColor) center / 100% 4px no-repeat, linear-gradient(currentColor, currentColor) center / 4px 100% no-repeat; }
+.ask[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 100% 4px no-repeat; }
 .wordmark { translate: 0 18%; }
 
 .floating { position: fixed; right: 16px; bottom: 16px; z-index: 40; transition: transform 320ms var(--ease-disclosure), visibility 320ms; }
@@ -182,8 +242,10 @@
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .line > span { animation: rise 900ms var(--ease-disclosure) both; animation-delay: calc(var(--i) * 80ms); }
-  .tilt-plate { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 420ms var(--ease-interactive); }
-  .tilt { animation: settle 1100ms var(--ease-disclosure) 180ms both; }
+  .settle { animation: settle 900ms var(--ease-disclosure) calc(var(--d, 0) * 1ms) both; }
+  .sentence { animation: swap 420ms var(--ease-disclosure); }
+  .c-bit { animation: travel 7.5s linear calc(var(--i) * 1.5s + 1s) infinite both; }
+  .c-ping { animation: ping 1.5s var(--ease-disclosure) 2.4s infinite; }
   .trade .art-sash, .trade .art-slot { transition: transform 700ms var(--ease-disclosure); }
   .trade:is(:hover, :focus-visible) .art-sash { transform: translateX(150px); }
   .trade .art-slot { transform-origin: 413px 136px; animation: pulse 2.6s var(--ease-interactive) infinite; }
@@ -207,7 +269,7 @@
     --spread: 0.78cqw;
     --k: calc(1 - var(--g));
     display: block; position: absolute; left: 50%; top: 50%; z-index: 1; width: max-content; max-width: 15em; padding: 14px 20px;
-    font-size: clamp(1.0625rem, 2vw, 1.875rem); font-weight: 600; line-height: 1.2; background: var(--bubble, #dad6c1); color: var(--fg); will-change: transform, opacity;
+    font-size: clamp(1.0625rem, 2vw, 1.875rem); font-weight: 600; line-height: 1.2; background: var(--bubble, #cdc7ab); color: var(--fg); will-change: transform, opacity;
     transform: translate(-50%, -50%) translate3d(calc(var(--x) * var(--spread) * (1 + var(--g) * 0.35)), calc(var(--y) * 1cqh + var(--p) * -4cqh + var(--g) * 46cqh), calc(var(--z) - var(--g) * 260px)) rotate(calc(var(--r) * (1 + var(--g) * 2)));
     opacity: calc(1 - var(--g) * 1.9);
   }
@@ -232,7 +294,10 @@
 }
 
 @keyframes rise { from { transform: translateY(108%) rotate(2deg); } }
-@keyframes settle { from { opacity: 0; transform: translateY(48px) rotateX(10deg); } }
+@keyframes settle { from { opacity: 0; transform: translateY(32px); } }
+@keyframes swap { from { opacity: 0; transform: translateY(8px); } }
+@keyframes travel { from { stroke-dashoffset: 11px; } 60%, 100% { stroke-dashoffset: calc(var(--len) * -1px); } }
+@keyframes ping { from { opacity: 1; transform: translate(var(--x), var(--y)) scale(0.6); } to { opacity: 0; transform: translate(var(--x), var(--y)) scale(4.5); } }
 @keyframes reveal { from { opacity: 0; transform: translateY(24px); } }
 @keyframes wordmark { from { translate: 0 70%; } }
 @keyframes slide { to { transform: translateX(150px); } }

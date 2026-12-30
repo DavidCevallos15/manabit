@@ -1,5 +1,6 @@
 import { ManabitLogo } from "@/components/brand/ManabitLogo";
 import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/cn";
 import { CLASSES_PATH, CLINIC_PATH, SERVICES_PATH, WA_GENERAL, WORKSHOP_PATH } from "@/lib/site";
 
 const NAV = [
@@ -11,9 +12,9 @@ const NAV = [
 ] as const;
 
 /** Sin JavaScript: el menú del celular es un <details>. */
-export function SiteHeader({ tone = "night" }: { tone?: "night" | "paper" }) {
+export function SiteHeader({ tone = "night", overlay = false }: { tone?: "night" | "paper"; overlay?: boolean }) {
   return (
-    <header data-theme={tone} className="relative z-20 flex items-center justify-between gap-4 bg-bg px-section-x py-5 text-fg [--manabit-bit:var(--accent)]">
+    <header data-theme={tone} className={cn("inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-section-x py-5 text-fg [--manabit-bit:var(--accent)]", overlay ? "absolute" : "relative bg-bg")}>
       <a href="/" aria-label="Manabit, inicio" className="shrink-0">
         <ManabitLogo className="h-8 w-auto sm:h-9" />
       </a>

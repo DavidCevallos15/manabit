@@ -15,7 +15,7 @@ export const metadata = pageMeta(
 /** Es el link que se comparte por WhatsApp, también para pedir reseñas (#resenas). */
 export default function ClassesPage() {
   return (
-    <Page invite={false}>
+    <Page overlay invite={false}>
       <ClassesHero />
       <ClassesProgram />
       <Reviews />

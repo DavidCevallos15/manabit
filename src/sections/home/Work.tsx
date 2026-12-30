@@ -55,6 +55,7 @@ export function Work() {
             </article>
           ))}
         </div>
+        <div aria-hidden className="avenue" />
         <p className="px-section-x text-[15px] text-muted">Las demostraciones son marcas inventadas: muestran hasta dónde puede llegar la tuya.</p>
       </div>
     </section>

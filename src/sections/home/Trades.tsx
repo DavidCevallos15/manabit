@@ -11,7 +11,7 @@ function WindowArt() {
       </g>
       <path d="M262 34V246" stroke="#eeebda" strokeWidth="6" />
       <path d="M60 276H460M60 268V284M460 268V284" stroke="#eeebda" strokeWidth="3" />
-      <rect x="205" y="264" width="110" height="24" fill="#1c1e35" />
+      <rect x="205" y="264" width="110" height="24" fill="#282b4a" />
       <text x="260" y="283" textAnchor="middle" fill="#eeebda" className="font-mono text-[20px] font-bold">1,60 m</text>
     </svg>
   );
@@ -36,13 +36,13 @@ const TRADES = [
 
 export function Trades() {
   return (
-    <section data-theme="night" aria-label="Rubros" className="grid bg-surface text-fg lg:grid-cols-2">
-      {TRADES.map((t, i) => (
-        <a key={t.href} href={t.href} className={`trade group flex flex-col justify-between gap-10 px-section-x py-[clamp(48px,6vw,88px)] ${i === 0 ? "bg-surface" : "bg-bg"}`}>
-          {t.art}
+    <section data-theme="night" aria-label="Rubros" className="street bg-bg text-fg">
+      {TRADES.map((t) => (
+        <a key={t.href} href={t.href} className="trade cut-lg group relative grid content-between gap-10 bg-surface p-[clamp(28px,4vw,60px)]">
+          <span className="grid place-items-center py-2">{t.art}</span>
           <span className="block">
-            <span className="block text-[clamp(2rem,3.4vw,3.125rem)] font-extrabold leading-[1.04] tracking-[-0.03em]">{t.title}</span>
-            <span className="mt-4 block max-w-[30em] text-lg text-soft">{t.text}</span>
+            <span className="block text-[clamp(1.875rem,3vw,2.875rem)] font-extrabold leading-[1.02] tracking-[-0.03em]">{t.title}</span>
+            <span className="mt-3 block max-w-[30em] text-lg text-soft">{t.text}</span>
             <span className="mt-6 inline-block font-bold underline underline-offset-[6px]">{t.more}</span>
           </span>
         </a>

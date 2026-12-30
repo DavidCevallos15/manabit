@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Faq } from "@/components/ui/Faq";
 import { Items } from "@/components/ui/Items";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { PageHero } from "@/components/ui/PageHero";
 import { H2, Section } from "@/components/ui/Section";
 import { VisitOffer } from "@/components/ui/VisitOffer";
 import { CLINIC_FAQ } from "@/content/faq";
@@ -24,16 +25,14 @@ const INCLUDES = [
 
 export default function ClinicPage() {
   return (
-    <Page tone="paper" invite={false}>
+    <Page tone="paper" overlay invite={false}>
       <JsonLd data={serviceSchema(CLINIC_PATH, "Página web para consultorios y centros de estética", description)} />
       <JsonLd data={faqSchema(CLINIC_FAQ)} />
-      <Section tone="paper" bare className="flex flex-wrap items-center gap-[clamp(40px,5vw,80px)] pb-[clamp(56px,7vw,96px)] pt-[clamp(28px,4vw,56px)]">
-        <div className="min-w-0 flex-[1_1_460px]">
-          <h1 className="text-[clamp(2.5rem,4.8vw,4.5rem)] font-extrabold leading-none tracking-[-0.035em]">Página web para consultorios y centros de estética en Portoviejo y Manta</h1>
-          <p className="mt-6 max-w-[34em] text-xl leading-normal text-muted">El paciente elige servicio, día y hora antes de escribirte. Tú confirmas con un mensaje, no con seis.</p>
-          <Button href={WA} size="lg" place="consultorios-inicio" className="mt-8">Quiero esto en mi consultorio</Button>
-        </div>
-        <div className="min-w-0 max-w-[600px] flex-[1_1_440px]"><RequestDemo ids={["consultorio"]} /></div>
+      <PageHero tone="paper" title="Página web para consultorios y centros de estética en Portoviejo y Manta" text="El paciente elige servicio, día y hora antes de escribirte. Tú confirmas con un mensaje, no con seis.">
+        <Button href={WA} size="lg" place="consultorios-inicio">Quiero esto en mi consultorio</Button>
+      </PageHero>
+      <Section tone="paper" bare className="relative z-10 flow-root pb-section-y">
+        <div className="mx-auto -mt-10 max-w-[1180px]"><RequestDemo ids={["consultorio"]} /></div>
       </Section>
       <Section>
         <H2 className="max-w-[17em]">Abre tu última cita en WhatsApp y cuenta los mensajes</H2>

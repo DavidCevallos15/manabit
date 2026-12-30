@@ -1,5 +1,5 @@
 "use client";
-import { useRef, type CSSProperties } from "react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { useScene } from "@/lib/useScene";
 
 /** Mensajes sueltos y el dato del pedido que cada uno aporta (null: solo ruido). */
@@ -22,12 +22,13 @@ const ORDER = [
 ] as const;
 
 /** Escena fijada: al bajar, los mensajes sueltos se ordenan en un solo pedido. */
-export function Order() {
+export function Order({ backdrop }: { backdrop?: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
   useScene(ref);
   return (
     <section ref={ref} data-theme="paper" className="order bg-bg text-fg" aria-labelledby="orden-titulo">
       <div className="order-stage px-section-x">
+        {backdrop}
         <div className="order-copy">
           <h2 id="orden-titulo" className="order-a">Nueve mensajes para saber qué necesita un cliente</h2>
           <p className="order-b">Tu página los convierte en uno que ya puedes cotizar</p>

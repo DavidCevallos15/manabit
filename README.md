@@ -10,13 +10,17 @@ Web de Manabit Sistemas, la marca de [David Cevallos](https://davidcevallos.me) 
 
 | Ruta | Para qué |
 | --- | --- |
-| `/` | Oferta principal con el formulario de ejemplo, precios, rubros, trabajos, David y preguntas |
+| `/` | Oferta principal con el mensaje de ejemplo que se edita, precios, rubros, trabajos, David y preguntas |
 | `/servicios` | Los cuatro servicios con precio, detalle y botón de WhatsApp |
 | `/paginas-web-aluminio-y-vidrio` | Talleres de aluminio y vidrio, con el configurador de medidas |
 | `/paginas-web-consultorios-y-estetica` | Consultorios y estética, con el pedido de cita |
 | `/clases` | Clases de IA y reseñas (`/clases#resenas` es el enlace que se comparte al terminar) |
 | `/privacidad` | Qué datos se usan y cómo pedir que se borren |
 | `/galeria`, `/anio-viejo` | Páginas independientes en `public/`, sin React |
+
+## Fondo de ciudad
+
+`src/lib/city.ts` dibuja un plano inventado con manzanas de esquinas cortadas, como el logo, y deja libre la zona del texto. Los encuadres y colores están en `src/lib/city-scenes.ts`; al compilar, `/ciudad/[file]` los guarda como SVG. El edificio coral es «Tu negocio» y los cuadros claros que llegan son mensajes. Para mover la plaza o el negocio cambia `plazas` y `target` del encuadre.
 
 Aparte, `/anio-viejo` es una herramienta gratuita e independiente (`public/anio-viejo/index.html`, sin React): arma el prompt para crear un monigote de año viejo en Gemini. Sus redes se editan en la constante `REDES` del mismo archivo.
 

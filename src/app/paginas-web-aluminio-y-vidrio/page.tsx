@@ -3,6 +3,7 @@ import { Page } from "@/components/layout/Page";
 import { Faq } from "@/components/ui/Faq";
 import { Items } from "@/components/ui/Items";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { PageHero } from "@/components/ui/PageHero";
 import { H2, Section } from "@/components/ui/Section";
 import { VisitOffer } from "@/components/ui/VisitOffer";
 import { WORKSHOP_FAQ } from "@/content/faq";
@@ -28,13 +29,12 @@ const INCLUDES = [
 
 export default function WorkshopPage() {
   return (
-    <Page tone="paper" invite={false}>
+    <Page tone="paper" overlay invite={false}>
       <JsonLd data={serviceSchema(WORKSHOP_PATH, "Página web para talleres de aluminio y vidrio", description)} />
       <JsonLd data={faqSchema(WORKSHOP_FAQ)} />
-      <Section tone="paper" bare className="pb-[clamp(56px,7vw,96px)] pt-[clamp(28px,4vw,56px)]">
-        <h1 className="max-w-[15em] text-[clamp(2.5rem,5.2vw,4.875rem)] font-extrabold leading-none tracking-[-0.035em]">Página web para talleres de aluminio y vidrio en Portoviejo y Manta</h1>
-        <p className="mt-6 max-w-[36em] text-xl leading-normal text-muted">Tus obras a la vista y un formulario que pide tipo de trabajo, sector y medidas. Tú solo abres WhatsApp y cotizas.</p>
-        <MeasureDemo wa={WA} />
+      <PageHero tone="paper" title="Página web para talleres de aluminio y vidrio en Portoviejo y Manta" text="Tus obras a la vista y un formulario que pide tipo de trabajo, sector y medidas. Tú solo abres WhatsApp y cotizas." />
+      <Section tone="paper" bare className="relative z-10 flow-root pb-section-y">
+        <div className="mx-auto -mt-10 max-w-[1180px]"><MeasureDemo wa={WA} /></div>
       </Section>
       <Section>
         <H2 className="max-w-[17em]">De las últimas cinco personas que te pidieron precio, ¿a cuántas les cotizaste y cuántas obras ganaste?</H2>
