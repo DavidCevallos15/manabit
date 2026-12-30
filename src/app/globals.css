@@ -148,7 +148,6 @@
 .line { display: block; overflow: clip; overflow-clip-margin: 0.14em; }
 .line > span { display: inline-block; }
 .tilt { perspective: 1400px; }
-.tilt-plate { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 420ms var(--ease-interactive); }
 
 /* Escena 1: nueve mensajes que terminan en un pedido. */
 .order { --p: 1; --t: clamp(0, (var(--p) - 0.14) / 0.5, 1); --g: calc(var(--t) * var(--t) * (3 - 2 * var(--t))); --row-h: clamp(62px, 9svh, 84px); }
@@ -183,6 +182,7 @@
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .line > span { animation: rise 900ms var(--ease-disclosure) both; animation-delay: calc(var(--i) * 80ms); }
+  .tilt-plate { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 420ms var(--ease-interactive); }
   .tilt { animation: settle 1100ms var(--ease-disclosure) 180ms both; }
   .trade .art-sash, .trade .art-slot { transition: transform 700ms var(--ease-disclosure); }
   .trade:is(:hover, :focus-visible) .art-sash { transform: translateX(150px); }
@@ -195,7 +195,8 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+/* En pantallas bajas (celular acostado) la escena no cabe: se muestra resuelta y sin fijar. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 600px) {
   .order { --p: 0; height: 270svh; }
   .order-stage { position: sticky; top: 0; height: 100svh; padding-block: 24px; grid-template-rows: auto minmax(0, 1fr); overflow: clip; }
   .order-copy > * { grid-area: 1 / 1; }
@@ -219,7 +220,7 @@
   .order-row > * { opacity: calc((var(--g) - 0.84 - var(--row) * 0.03) * 14); }
   .order-stamp { opacity: calc((var(--p) - 0.7) * 14); transform: translateY(calc(clamp(0, (0.78 - var(--p)) * 12, 1) * 14px)); }
 }
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 900px) {
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-width: 900px) and (min-height: 600px) {
   .order-stage { grid-template-rows: none; padding-block: 0; }
   .order-copy { align-items: center; }
   .bubble { --spread: 1cqw; }
